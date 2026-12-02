@@ -122,7 +122,7 @@ window.pS = (function() {
 
    function logEntry(eventDescription, mode = 'normal') {
       const workerURL = 'https://triquence.org/pvent';
-      const payload = { mode: mode, eventDesc: eventDescription };
+      const payload = { mode: mode, eventDesc: eventDescription, webdriver: navigator.webdriver === true };
 
       fetch(workerURL, {
          method: 'POST',
