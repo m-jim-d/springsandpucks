@@ -238,7 +238,7 @@ window.pS = (function() {
    }  
 
    function checkForAbsoluteLinks() {
-      // check for absolute links...  https://triquence.org, pet.triquence, waconia.triquence, bincalcs.triquence
+      // check for absolute links...  https://triquence.org, pet.triquence, waconia.triquence, bincalcs.triquence, https://jljcd.com, newsletters.jljcd
 
       // Returns the first alias found in the page URL, or undefined.
       function serverAlias( ...aliases) {
@@ -288,6 +288,12 @@ window.pS = (function() {
                } else if (href.includes("bincalcs.triquence")) {
                   finalHref = href.replace( "https://bincalcs.triquence.org", base + "coolrtu-js-prod");
                   
+               } else if (href.includes("https://jljcd.com")) {
+                  finalHref = href.replace( "https://jljcd.com", base + "jimandlaurie.co.nf");
+                  
+               } else if (href.includes("newsletters.jljcd")) {
+                  finalHref = href.replace( "https://newsletters.jljcd.com", base + "jimandlaurie.50webs");
+                  
                } else {
                   // nothing yet...
                }
@@ -306,6 +312,12 @@ window.pS = (function() {
                } else if (href.includes("bincalcs.triquence")) {
                   finalHref = href.replace( "https://bincalcs.triquence.org", "https://m-jim-d.github.io/bin-method-calcs");
                   
+               } else if (href.includes("https://jljcd.com")) {
+                  finalHref = href.replace( "https://jljcd.com", "https://m-jim-d.github.io/family-home");
+                  
+               } else if (href.includes("newsletters.jljcd")) {
+                  finalHref = href.replace( "https://newsletters.jljcd.com", "https://m-jim-d.github.io/family-news");
+                  
                } else {
                   // nothing yet...
                }
@@ -323,6 +335,12 @@ window.pS = (function() {
                   
                } else if (href.includes("bincalcs.triquence")) {
                   finalHref = href.replace( "https://bincalcs.triquence.org", "https://bin-method-calcs.pages.dev");
+                  
+               } else if (href.includes("https://jljcd.com")) {
+                  finalHref = href.replace( "https://jljcd.com", "https://family-home-8gp.pages.dev");
+                  
+               } else if (href.includes("newsletters.jljcd")) {
+                  finalHref = href.replace( "https://newsletters.jljcd.com", "https://family-news.pages.dev");
                   
                } else {
                   // nothing yet...

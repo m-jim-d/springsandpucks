@@ -8,6 +8,9 @@
         },
         {
             "path": "../pet/pet-dev"
+        },
+        {
+            "path": "../waconia/50webs-dev"
         }
     ],
     "settings": {
