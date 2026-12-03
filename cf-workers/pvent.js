@@ -79,11 +79,11 @@ export default {
     } else if (country) {
       location = cf.city ? `${cf.city}, ${countryName}` : countryName;
     }
-    if (botReasons.length) eventDesc += ` [BOT:${botReasons.join(",")}]`;
 
     const target = new URL(SHEET_URL);
     target.searchParams.set("mode", mode);
     target.searchParams.set("eventDesc", eventDesc);
+    target.searchParams.set("bot", botReasons.join(","));
     target.searchParams.set("location", location);
     target.searchParams.set("network", network);
 

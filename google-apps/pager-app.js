@@ -6,19 +6,19 @@
 // m_ indicates global (m for module) scope
 var m_doc = SpreadsheetApp.getActiveSpreadsheet();
 var m_sheet = m_doc.getSheetByName('log');
-var m_nColumns = 5; // number of columns in the sheet
+var m_nColumns = 6; // number of columns in the sheet
 
 // Handle HTTP GET request:
 function doGet( e) {
-    return addLogRecord(e.parameter['mode'], e.parameter['eventDesc'], e.parameter['location'], e.parameter['network'], false);
+    return addLogRecord(e.parameter['mode'], e.parameter['eventDesc'], e.parameter['bot'], e.parameter['location'], e.parameter['network'], false);
 }
 
 function testAddLogRecord() {
-    let result = addLogRecord( "test", "test event", "Test City, Minnesota", "Test Network", true);
+    let result = addLogRecord( "test", "test event", "dc,wd", "Test City, Minnesota", "Test Network", true);
     Logger.log("result from addLogRecords = " + JSON.stringify( result));
 }
 
-function addLogRecord( mode, eventDesc, location, network, debug) {
+function addLogRecord( mode, eventDesc, bot, location, network, debug) {
     // A script lock, one that locks out all but one invocation. Forces one-at-a-time (wait your turn) operation.
     // http://googleappsdeveloper.blogspot.co.uk/2011/10/concurrency-and-google-apps-script.html
     var lock = LockService.getScriptLock();
@@ -42,7 +42,7 @@ function addLogRecord( mode, eventDesc, location, network, debug) {
         var timeString = Utilities.formatDate(timeNow, "America/Chicago", "MMM d, yyyy EEE hh:mm:ss a");
         
         // Create an array of the new data to facilitate the write.
-        var row = [[timeNow, timeString, eventDesc + "", location || "", network || ""]];  // empty string is for testing...
+        var row = [[timeNow, timeString, eventDesc + "", bot || "", location || "", network || ""]];  // empty string is for testing...
         
         // Add a blank row after the header
         m_sheet.insertRows(2, 1);
@@ -79,5 +79,5 @@ function formatTimeStamps() {
 
 function checkForOldRecords() {
     // pad is a library (a reference to the weather-python sheet's script)
-    pad.sortAndTrim_clean('log', 1, 5, true); // sheetname, extra days to keep, columns, use midnight
+    pad.sortAndTrim_clean('log', 1, 6, true); // sheetname, extra days to keep, columns, use midnight
 }
