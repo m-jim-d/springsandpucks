@@ -620,6 +620,7 @@ window.pS = (function() {
       // Methods
       'init': initialize,
       'logEntry': logEntry,
+      'checkForAbsoluteLinks': checkForAbsoluteLinks,
       'scroll': scroll,
       'viewDialog': viewDialog,
       'viewGeneralDialog': viewGeneralDialog,
