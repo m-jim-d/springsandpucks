@@ -54,7 +54,7 @@ window.tL = (function() {
    // Each drone's first bullet stream is aimed this far off the center of its target. This breaks the symmetry at the start (easier to see who is shooting).
    var m_firstStreamOffset_deg = 0.5;
    // Testing mode: all the human pucks (network clients) reproduce the keyboard actions of the host.
-   var m_testMode_mirrorHost = true;
+   var m_testMode_mirrorHost = false;
    
    var m_log, m_logStart_x_m, m_endLine_x_m, m_sides, m_gameOver, m_winnerSide, m_gameTimer_s, m_jetsEnabled, m_aimAside;
    
