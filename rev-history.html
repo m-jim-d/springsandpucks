@@ -43,69 +43,111 @@
 					href="index.html">springs & pucks</a>)</span>
 		</div>
 		<p><strong>Next:</strong> a page for teachers, classroom ideas</p>
+
 		<ul>
-			<li>August, 2026
-			<ul>
-				<li>URL feature to load a capture from the web server. For example, <code>?7b</code> fetches the <code>7.b</code> capture file from the web server and runs it on startup.</li>
-				<li>URL feature to specify a special leaderboard. For example, <code>?7b&amp;t=tourney-abc</code> loads the <code>7.b</code> capture and appends the <code>tourney-abc</code> tag to its <code>demoVersion</code>, so scores go to a dedicated leaderboard.</li>
-				<li>URL feature to load a capture from cloud storage. For example, <code>?cc=6d.nospring__jim</code> downloads the <code>6.d.nospring</code> capture, posted by <code>jim</code>, from Cloudflare KV storage and runs it on startup.</li>
-			</ul>
-		</li>
-		<li>July, 2026
+			<li>December, 2026
 				<ul>
-					<li>Added a <a href="leaderboard-help.html">Tournament &amp; Leaderboard Guide</a> page, consolidating how to set up devices and play modes, set nicknames and teams, start games, score each game, use team play, read the leaderboard, and create custom captures for a tournament.
-					<li><a href="https://youtu.be/kAWtosA2Qhs" target="_blank">Video</a> example of the "easy" 3-step tournament setup described in the guide.
+					<li>Added attributes to walls and pucks (and their bullets) to support collision categories and masking.</li>
+					<li>New game: <a href="https://triquence.org?8c.tug-of-log" target="_blank">Tug of Log</a></li>
+				</ul>
+			</li>
+			<li>August, 2026
+				<ul>
+					<li>URL feature to load a capture from the web server. For example, <code>?7b</code> fetches the
+						<code>7.b</code> capture file from the web server and runs it on startup.</li>
+					<li>URL feature to specify a special leaderboard. For example, <code>?7b&amp;t=tourney-abc</code>
+						loads the <code>7.b</code> capture and appends the <code>tourney-abc</code> tag to its
+						<code>demoVersion</code>, so scores go to a dedicated leaderboard.</li>
+					<li>URL feature to load a capture from cloud storage. For example, <code>?cc=6d.nospring__jim</code>
+						downloads the <code>6.d.nospring</code> capture, posted by <code>jim</code>, from Cloudflare KV
+						storage and runs it on startup.</li>
+				</ul>
+			</li>
+			<li>July, 2026
+				<ul>
+					<li>Added a <a href="leaderboard-help.html">Tournament &amp; Leaderboard Guide</a> page,
+						consolidating how to set up devices and play modes, set nicknames and teams, start games, score
+						each game, use team play, read the leaderboard, and create custom captures for a tournament.
+					<li><a href="https://youtu.be/kAWtosA2Qhs" target="_blank">Video</a> example of the "easy" 3-step
+						tournament setup described in the guide.
 				</ul>
 			<li>June, 2026
 				<ul>
-					<li>Improved puck-tail (sound-field) rendering on high-refresh-rate displays (e.g. 120Hz, 165Hz): ring emission is locked to a 60Hz cadence and expansion is synchronized to each emission, giving clean concentric circles at any frame rate.
+					<li>Improved puck-tail (sound-field) rendering on high-refresh-rate displays (e.g. 120Hz, 165Hz):
+						ring emission is locked to a 60Hz cadence and expansion is synchronized to each emission, giving
+						clean concentric circles at any frame rate.
 				</ul>
 			<li>May, 2026
 				<ul>
-					<li>Added an <a href="videos.html?eplreport">EpL section</a> to the videos page, with four new videos:
+					<li>Added an <a href="videos.html?eplreport">EpL section</a> to the videos page, with four new
+						videos:
 						<ul>
-							<li><a href="https://www.youtube.com/watch?v=iqMXuXOKj-k" target="_blank">The EpL Report</a> &mdash; layout of the main Energy &amp; Momentum report and the Speed version.
-							<li><a href="https://www.youtube.com/watch?v=mfJQx_9NcDA" target="_blank">Linear Momentum in Puck Collisions</a> &mdash; linear momentum conserved through collisions, effects of walls, and a triangular momentum cage.
-							<li><a href="https://www.youtube.com/watch?v=ybhjgnFOIJQ" target="_blank">Angular Momentum: Puck Collisions &amp; Closed-Form Predictions</a> &mdash; inelastic collisions with closed-form calculators; odd-number systems initialized with zero net angular momentum come to a complete stop.
-							<li><a href="https://www.youtube.com/watch?v=nb0y9jUja9U" target="_blank">Orbits Without Collisions</a> &mdash; non-colliding two-puck system on a damped spring; quartic equation solved iteratively and compared to a closed-form special case.
+							<li><a href="https://www.youtube.com/watch?v=iqMXuXOKj-k" target="_blank">The EpL Report</a>
+								&mdash; layout of the main Energy &amp; Momentum report and the Speed version.
+							<li><a href="https://www.youtube.com/watch?v=mfJQx_9NcDA" target="_blank">Linear Momentum in
+									Puck Collisions</a> &mdash; linear momentum conserved through collisions, effects of
+								walls, and a triangular momentum cage.
+							<li><a href="https://www.youtube.com/watch?v=ybhjgnFOIJQ" target="_blank">Angular Momentum:
+									Puck Collisions &amp; Closed-Form Predictions</a> &mdash; inelastic collisions with
+								closed-form calculators; odd-number systems initialized with zero net angular momentum
+								come to a complete stop.
+							<li><a href="https://www.youtube.com/watch?v=nb0y9jUja9U" target="_blank">Orbits Without
+									Collisions</a> &mdash; non-colliding two-puck system on a damped spring; quartic
+								equation solved iteratively and compared to a closed-form special case.
 						</ul>
 				</ul>
 			<li>April, 2026
 				<ul>
-					<li>Enhanced the <a href="index.html?5a.orbitingOnSpring">5.a.orbitingOnSpring</a> (two pucks on a spring, non-colliding orbit) calculator:
+					<li>Enhanced the <a href="index.html?5a.orbitingOnSpring">5.a.orbitingOnSpring</a> (two pucks on a
+						spring, non-colliding orbit) calculator:
 						<ul>
 							<li>Added a spring strength (<i>k</i>) input control alongside the spring length control.
-							<li>Added energy (<i>E</i>) and angular momentum (<i>L</i>) columns to the results table, showing both initial and final values.
-							<li>When the spring length input is changed, puck initial positions are automatically adjusted to match the spring length (unstretched start), with a minimum separation of 3 puck radii enforced.
-							<li>Added a radio button to toggle the real-time report between speed mode and energy &amp; momentum mode.
-							<li>Added a closed-form expression for the orbital radius <i>r</i><sub>o</sub> for the special case of a zero-length spring (<i>l</i><sub>s</sub> = 0), along with calculated values for <i>r</i><sub>o</sub>, <i>S</i><sub>t</sub>, &Omega;, <i>E</i>, and <i>L</i> using the current calculator inputs. This special case serves as a check on the general Newton-Raphson solver.
+							<li>Added energy (<i>E</i>) and angular momentum (<i>L</i>) columns to the results table,
+								showing both initial and final values.
+							<li>When the spring length input is changed, puck initial positions are automatically
+								adjusted to match the spring length (unstretched start), with a minimum separation of 3
+								puck radii enforced.
+							<li>Added a radio button to toggle the real-time report between speed mode and energy &amp;
+								momentum mode.
+							<li>Added a closed-form expression for the orbital radius <i>r</i><sub>o</sub> for the
+								special case of a zero-length spring (<i>l</i><sub>s</sub> = 0), along with calculated
+								values for <i>r</i><sub>o</sub>, <i>S</i><sub>t</sub>, &Omega;, <i>E</i>, and <i>L</i>
+								using the current calculator inputs. This special case serves as a check on the general
+								Newton-Raphson solver.
 						</ul>
 					<li>Added a five-puck calculator to the conservation-of-angular-momentum section.
 					<li>Improved the capture/restore behavior of the system center-of-mass display: when a capture
-						that includes the DSCM key-value pair is restored, the DSCM value takes priority over the global display setting while the capture
+						that includes the DSCM key-value pair is restored, the DSCM value takes priority over the global
+						display setting while the capture
 						is active, and reverts cleanly when a new demo is started or the capture is cleared.
 				</ul>
 			<li>March, 2026
 				<ul>
 					<li>Added a triangular momentum cage demo (under the add/remove items menu).
-						The cage is a single multi-fixture rigid body (equilateral triangle) containing one internal puck.
-						The internal puck follows a persistent symmetric 3-bounce medial orbit, hitting the midpoint of each leg in turn.
+						The cage is a single multi-fixture rigid body (equilateral triangle) containing one internal
+						puck.
+						The internal puck follows a persistent symmetric 3-bounce medial orbit, hitting the midpoint of
+						each leg in turn.
 				</ul>
 			<li>December, 2025
 				<ul>
 					<li>Added a rectangular momentum-cage demo (under the add/remove items menu).
 						This uses four regular pucks, with fixed angle revolute joints for the cage.
-						The momentum cage is an elastic frictionless frame that is used to contain and constrain the motion of
+						The momentum cage is an elastic frictionless frame that is used to contain and constrain the
+						motion of
 						other pucks (internal to the cage). It is useful in demonstrating conservation laws.
-						Unlike walls, which are external to the system (applying external forces), the cage appears in the EpL report as multiple pucks.
+						Unlike walls, which are external to the system (applying external forces), the cage appears in
+						the EpL report as multiple pucks.
 						<ul>
 							<li>add cage (puck bars)
 						</ul>
-					<li>Added multi-fixture pucks (Puck_MultiFix prototype): a single rigid body with multiple fixtures (compound shapes)
-						for building objects like cages without using joints between separate puck bodies. Motivation: improve momentum
+					<li>Added multi-fixture pucks (Puck_MultiFix prototype): a single rigid body with multiple fixtures
+						(compound shapes)
+						for building objects like cages without using joints between separate puck bodies. Motivation:
+						improve momentum
 						conservation demos and avoid rotation/artifacts associated with jointed cage assemblies.
 					<li>Added a rectangular cage demo (under add/remove items menu)
-						using a multi-fixture puck for the cage. 
+						using a multi-fixture puck for the cage.
 						The cage appears in the EpL report as part of the system (as a single "pm" puck).
 						<ul>
 							<li>add cage (fixture bars)
@@ -120,15 +162,17 @@
 					<li>Modified the "r" key and "R" button (stop puck rotation) to act on selected pucks.
 						If no pucks are selected, these act as before, on all pucks.
 					<li>Added several new captures to the cloud-capture set.
-						These captures contrast with versions that use walls (walls are external to the system in the EpL reports).
-						They use large rectangular pucks (included in the system) that replace the walls used in the corresponding original captures.
+						These captures contrast with versions that use walls (walls are external to the system in the
+						EpL reports).
+						They use large rectangular pucks (included in the system) that replace the walls used in the
+						corresponding original captures.
 						Without walls applying external forces, momentum is conserved, as is evident in the EpL report.
 						These are accessed via the question-mark button, bottom of the right-side panel.
 						(Click the button with the shift key down for the complete list).
 						<ul>
 							<li>4.a.four-bars-nowalls-v1
 							<li>4.a.four-bars-nowalls-v2
-							<li>4.a.twentytwo-bars-nowall		
+							<li>4.a.twentytwo-bars-nowall
 						</ul>
 				</ul>
 			<li>August, 2024

@@ -266,7 +266,7 @@ window.gW = (function() {
          } else if (c.demoVersion == "8.c") {
             cR.compareCaptureToFile({'fileName':'demo8c.js'});
          } else if (c.demoVersion == "8.c.tug-of-log") {
-            cR.compareCaptureToFile({'fileName':'demo8c-tug-of-log.js'});
+            cR.compareCaptureToFile({'fileName':'demo8c.tug-of-log.js'});
          } else if (c.demoVersion == "8.d") {
             cR.compareCaptureToFile({'fileName':'demo8d.js'});
          } else if (c.demoVersion == "8.e") {

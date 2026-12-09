@@ -290,7 +290,7 @@ window.cP = (function() {
       // 0x0004 = 4 (binary: 0000 0000 0000 0100)
       // 0x0008 = 8 (binary: 0000 0000 0000 1000)
 
-      // The collision logic for tug-of-log (see the capture file, demo8c-tug-of-log.js):
+      // The collision logic for tug-of-log (see the capture file, demo8c.tug-of-log.js):
       //
       //    object              categoryBits    maskBits           accepts
       //    top/bottom walls    0x0002 (2)      0xFFFB (65531)     everything except category 4 (the bullets)

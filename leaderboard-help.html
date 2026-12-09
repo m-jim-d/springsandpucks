@@ -179,7 +179,7 @@
     </p>
 
     <figure class="shot right">
-        <img src="assets/ui/tug-of-war.svg" alt="Two teams of two players in a tug of war" width="500" style="border: none;">
+        <img src="assets/lbh-images/tug-of-war.svg" alt="Two teams of two players in a tug of war" width="500" style="border: none;">
         <figcaption>
             Compete for the highest scores or lowest speed-run times.
         </figcaption>
@@ -302,14 +302,14 @@
             starting or restarting a game.</li>
     </ul>
     <figure class="shot">
-        <img src="assets/ui/host-connection-controls.png" width="550" alt="Server, Room, and nickname fields with the Create button">
+        <img src="assets/lbh-images/host-connection-controls.png" width="550" alt="Server, Room, and nickname fields with the Create button">
         <figcaption>Use the <span class="kbd">m</span> key or check the <strong>Multiplayer</strong> checkbox 
             to see these fields in the left panel.</figcaption>
     </figure>
 
     <h2 id="start">Starting a Game</h2>
     <figure class="shot right">
-        <img src="assets/ui/number-buttons-and-letter-links.png" width="170" alt="Demo number buttons with lettered game links">
+        <img src="assets/lbh-images/number-buttons-and-letter-links.png" width="170" alt="Demo number buttons with lettered game links">
         <figcaption>The 7 demo group is selected using the button, then the c variant is selected with the link.</figcaption>
     </figure>
     <p>
@@ -346,7 +346,7 @@
             </tr>
             <tr>
                 <td><strong>Bipartisan Hoops</strong><br>(basketball)</td>
-                <td>5e</td>
+                <td>5e.basketball</td>
                 <td>Solo or single team with members taking turns.</td>
                 <td>Drag and release to shoot at the hoop. <span class="kbd">b</span> toggles high-resolution aiming;
                     <span class="kbd">ctrl</span>-drag for ball-in-hand positioning; <span class="kbd">c</span> centers
@@ -379,6 +379,16 @@
                 <td>Solo or single team against the drones.</td>
                 <td>Same controls as the 7 group of games, on a larger course (8a&ndash;8e).</td>
             </tr>
+            <tr>
+                <td><strong>Tug of Log</strong></td>
+                <td>8c.tug-of-log</td>
+                <td>Solo or single team against the drones.</td>
+                <td>
+                    Client pucks play a game similar to tug-of-war.
+                    Use jet thrust and gun impulse force to move the log.
+                    Same controls as the 7 group of games.
+                </td>
+            </tr>
         </tbody>
     </table>
     <div class="note">
@@ -409,7 +419,7 @@
 
     <h3>Ghost-Ball Pool (9-ball, 8-ball, rotation)</h3>
     <figure class="shot game right">
-        <img src="assets/ui/pool-shot.png" alt="Ghost-ball aiming with alignment lines in the pool game">
+        <img src="assets/lbh-images/pool-shot.png" alt="Ghost-ball aiming with alignment lines in the pool game">
         <figcaption>Aiming with the ghost ball: object-ball path (yellow) and cue-ball path (white).</figcaption>
     </figure>
     <table>
@@ -425,7 +435,7 @@
 
     <h3>Monkey Hunt</h3>
     <figure class="shot game right">
-        <img src="assets/ui/monkey-hunt-shot.png" alt="Aiming line and projectile forecast toward the falling monkey">
+        <img src="assets/lbh-images/monkey-hunt-shot.png" alt="Aiming line and projectile forecast toward the falling monkey">
         <figcaption>The line-of-sight aim and the projectile forecast arc.</figcaption>
     </figure>
     <table>
@@ -439,7 +449,7 @@
 
     <h3>Bipartisan Hoops (basketball)</h3>
     <figure class="shot game right">
-        <img src="assets/ui/bb-hoops-shot.png" alt="Shot forecast arc toward the hoop with shot speed and energy readout">
+        <img src="assets/lbh-images/bb-hoops-shot.png" alt="Shot forecast arc toward the hoop with shot speed and energy readout">
         <figcaption>Shot forecast with the shot-speed and energy readout.</figcaption>
     </figure>
     <table>
@@ -458,7 +468,7 @@
 
     <h3>Jello Madness</h3>
     <figure class="shot game right">
-        <img src="assets/ui/jello-madness.png" alt="Tangled cube of pucks connected by springs in Jello Madness">
+        <img src="assets/lbh-images/jello-madness.png" alt="Tangled cube of pucks connected by springs in Jello Madness">
         <figcaption>The 6a jello tangle.</figcaption>
     </figure>
     <p>
@@ -486,7 +496,7 @@
 
     <h3>Puck Popper (demo groups 7 and 8)</h3>
     <figure class="shot game right">
-        <img src="assets/ui/puck-popper.png" alt="Puck Popper arena with pucks aiming and firing bullets">
+        <img src="assets/lbh-images/puck-popper.png" alt="Puck Popper arena with pucks aiming and firing bullets">
         <figcaption>Drone pucks (blue) aim and fire; be the last one standing.</figcaption>
     </figure>
     <table>
@@ -515,10 +525,23 @@
         <a href="videos.html?capture" target="_blank">state capture</a> sections.
         The video on <a href="videos.html?changingDronePath" target="_blank">changing the drone path</a> is particularly useful for making a custom course.
     </p>
+    
+    <h3>Tug of Log (a variation of Puck Popper)</h3>
+    <figure class="shot game right">
+        <img src="assets/lbh-images/tug-of-log.png" alt="Tug of Log, with pucks pulling on a log">
+        <figcaption>Client pucks pull on a log.</figcaption>
+    </figure>
+    <p>
+        In Tug of Log, clients and drones pull on a log in a game similar to the classic tug-of-war rope game (see image at the top of this page). 
+        The team that pulls the center of the log past their end line wins.
+        This game is scored on <strong>time only</strong> &mdash; the seconds needed to win. The leaderboard shows the fastest (lowest) times.
+        Pulling forces are generated using the client puck's jet (thrust) and gun (impulse).
+    </p>
+
 
     <h2 id="team">Team Play</h2>
     <figure class="shot right">
-        <img src="assets/ui/team-play-9ball.png" width="500" alt="Game summary and top-25 leaderboard report for a 9-ball game">
+        <img src="assets/lbh-images/team-play-9ball.png" width="500" alt="Game summary and top-25 leaderboard report for a 9-ball game">
         <figcaption>A game of 9-ball with team play, jerry and steve taking turns on the "clients" team v.s. jim on the host (score sorted).</figcaption>
     </figure>
     <p>
@@ -544,7 +567,7 @@
 
     <h2 id="leaderboard">The Leaderboard</h2>
     <figure class="shot right">
-        <img src="assets/ui/leaderboard-example.png" width="500" alt="Game summary and top-25 leaderboard report for a Puck Popper game">
+        <img src="assets/lbh-images/leaderboard-example.png" width="500" alt="Game summary and top-25 leaderboard report for a Puck Popper game">
         <figcaption>A game summary followed by the top-25 leaderboard report (time sorted).</figcaption>
     </figure>
     <p>
@@ -646,7 +669,7 @@
     </div>
 
     <figure class="shot right">
-        <img src="assets/ui/capture-controls.png" width="280" alt="Capture controls: U, C, Run, S, L, P buttons and the capture text area">
+        <img src="assets/lbh-images/capture-controls.png" width="280" alt="Capture controls: U, C, Run, S, L, P buttons and the capture text area">
         <figcaption>Capture controls.</figcaption>
     </figure>
     <p>Capture controls:</p>
