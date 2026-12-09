@@ -238,11 +238,12 @@ window.cR = (function() {
                              
                              'poorHealthFraction','whoShotBullet','flash','inComing','flashCount','atLeastOneHit','stayOn',
                              'hitCount','deleted','clientNameOfShooter',
+                             'lastAboveMin_radius_m','lastAboveMin_half_height_m','lastAboveMin_half_width_m',
                              'bulletAgeLimit_ms' // this is a client attribute now
                              ];
                              
       // Remove these from pucks with no client controls.
-      var simplePuckKeys =  ['disableJet','noRecoil','bullet_restitution','hitLimit','cannibalize'];
+      var simplePuckKeys =  ['disableJet','noRecoil','bullet_restitution','hitLimit','cannibalize','bullet_categoryBits','bullet_maskBits'];
       
       // Remove these from the tail of any puck.
       var puckTailKeys = ['firstPoint_2d_m','initial_radius_m','values','markerPingTimer_s','pingColor','waveSpeed_mps',

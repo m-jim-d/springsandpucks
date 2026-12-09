@@ -276,10 +276,50 @@ window.cP = (function() {
       } else {
          this.groupIndex = uT.setDefault( pars.groupIndex, 0);
       }
+      // Category bits are used to define the category of the object for collision filtering.
+      // Mask bits are used to define which categories this object can collide with.
+      // Collision logic is consensus: both category and mask must match for a collision to occur.
+      // For example, if categoryBits is 0x0001 and maskBits is 0xFFFE, this object can collide with all categories except 0x0001.
+      // Example of a sixteen bit integer: 0x0001 =    1,    0x0002 =    2,    0x0004 =     4,    0x0008 =     8, 
+      //                                   0x0010 =   16,    0x0020 =   32,    0x0040 =    64,    0x0080 =   128, 
+      //                                   0x0100 =  256,    0x0200 =  512,    0x0400 =  1024,    0x0800 =  2048, 
+      //                                   0x1000 = 4096,    0x2000 = 8192,    0x4000 = 16384,    0x8000 = 32768
+      // Binary examples:  
+      // 0x0001 = 1 (binary: 0000 0000 0000 0001)  
+      // 0x0002 = 2 (binary: 0000 0000 0000 0010)
+      // 0x0004 = 4 (binary: 0000 0000 0000 0100)
+      // 0x0008 = 8 (binary: 0000 0000 0000 1000)
+
+      // The collision logic for tug-of-log (see the capture file, demo8c-tug-of-log.js):
+      //
+      //    object              categoryBits    maskBits           accepts
+      //    top/bottom walls    0x0002 (2)      0xFFFB (65531)     everything except category 4 (the bullets)
+      //    log                 0x0001 (1)      0x0002 (2)         only category 2 (the walls)
+      //    tugging pucks       0x0001 (1)      0xFFFF (65535)     everything
+      //    their bullets       0x0004 (4)      0xFFFF (65535)     everything
+      //
+      // The bullets get their category and mask from the shooter's puck (bullet_categoryBits and bullet_maskBits). These
+      // are passed to the bullet in fireBullet (puckPopper.js), along with the shooter's groupIndex.
+      //
+      // Both objects must accept the other's category. A shared negative groupIndex overrides this (never collide). So:
+      //    bullet and wall:           no  (the wall's mask excludes category 4)
+      //    bullet and log:            no  (the log's mask only accepts category 2)
+      //    bullet and tugging puck:   yes (but not with its own shooter, same groupIndex)
+      //    bullet and bullet:         yes (but not if from the same shooter, same groupIndex)
+      //    log and wall:              yes
+      //    log and tugging puck:      no  (the log's mask excludes category 1)
+      //    tugging puck and wall:     yes
+      //    tugging puck and puck:     yes
+      //
+      // With no bullet-wall collisions, there are no external forces on the system until the jets are enabled (or a puck or
+      // the log bumps into a wall). So the system's center of mass stays put.
+
       // The following are defaults for Box2D.
       this.categoryBits = uT.setDefault( pars.categoryBits, 0x0001);
       this.maskBits = uT.setDefault( pars.maskBits, 0xFFFF);
-      
+      this.bullet_categoryBits = uT.setDefault( pars.bullet_categoryBits, 0x0001);
+      this.bullet_maskBits = uT.setDefault( pars.bullet_maskBits, 0xFFFF);
+
       // Rotational state
       this.angle_r = uT.setDefault( pars.angle_r, 0);
       this.angularSpeed_rps = uT.setDefault( pars.angularSpeed_rps, 0);
@@ -2821,6 +2861,11 @@ window.cP = (function() {
       if (this.fenceLeg == 'top') Wall.topFenceLegName = this.name; // For use in pi-calc demos
       
       this.sensor = uT.setDefault( pars.sensor, false);
+
+      this.groupIndex = uT.setDefault( pars.groupIndex, 0);
+      this.categoryBits = uT.setDefault( pars.categoryBits, 0x0001);
+      this.maskBits = uT.setDefault( pars.maskBits, 0xFFFF);
+      
       this.visible = uT.setDefault( pars.visible, true);
       
       this.velocity_2d_mps = uT.setDefault( pars.velocity_2d_mps, new wS.Vec2D(0.0, 0.0));
@@ -3000,6 +3045,10 @@ window.cP = (function() {
       fixDef.shape = new b2DW.PolygonShape;
       
       if (this.sensor) fixDef.isSensor = true;
+
+      fixDef.filter.groupIndex = this.groupIndex;
+      fixDef.filter.categoryBits = this.categoryBits;
+      fixDef.filter.maskBits = this.maskBits;
       
       // Apply the scaling factors to the current width and height.
       this.half_width_m *= this.width_scaling;

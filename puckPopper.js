@@ -343,28 +343,38 @@ window.pP = (function() {
             position_2d_m = startingPosAndVels[ networkClientIndex - 1].position_2d_m;
             velocity_2d_mps = startingPosAndVels[ networkClientIndex - 1].velocity_2d_mps;
          } else {
+            position_2d_m = new wS.Vec2D(0,0);
+            velocity_2d_mps = new wS.Vec2D(0,0);
             randomPandV( position_2d_m, velocity_2d_mps);
          }
          
          new cP.Puck( position_2d_m, velocity_2d_mps, {'color':'black', 'colorSource':true, 'clientName':clientName, 
-             'bullet':            puckOrTemplate.bullet,
-             'radius_m':          puckOrTemplate.radius_m,
-             'hitLimit':          puckOrTemplate.hitLimit,
-             'noRecoil':          puckOrTemplate.noRecoil,
-             'cannibalize':       puckOrTemplate.cannibalize,
-             'linDamp':           puckOrTemplate.linDamp,
-             'restitution':       puckOrTemplate.restitution,
-             'restitution_fixed': puckOrTemplate.restitution_fixed,
-             'friction':          puckOrTemplate.friction,
-             'friction_fixed':    puckOrTemplate.friction_fixed
+             'bullet':              puckOrTemplate.bullet,
+             'radius_m':            puckOrTemplate.radius_m,
+             'hitLimit':            puckOrTemplate.hitLimit,
+             'noRecoil':            puckOrTemplate.noRecoil,
+             'cannibalize':         puckOrTemplate.cannibalize,
+             'linDamp':             puckOrTemplate.linDamp,
+             'restitution':         puckOrTemplate.restitution,
+             'restitution_fixed':   puckOrTemplate.restitution_fixed,
+             'friction':            puckOrTemplate.friction,
+             'friction_fixed':      puckOrTemplate.friction_fixed,
+             'bullet_categoryBits': puckOrTemplate.bullet_categoryBits,
+             'bullet_maskBits':     puckOrTemplate.bullet_maskBits
              });
       }
       
       // First, check to make sure there is a puck for the host, if it's requested (checked).
       if (gW.dC.player.checked && !(gW.clients['local'].puck)) {
          // Make the requested puck for the host
-         position_2d_m = startingPosAndVels[ networkClientIndex - 1].position_2d_m;
-         velocity_2d_mps = startingPosAndVels[ networkClientIndex - 1].velocity_2d_mps;
+         if (startingPosAndVels.length > 0) {
+            position_2d_m = startingPosAndVels[ networkClientIndex - 1].position_2d_m;
+            velocity_2d_mps = startingPosAndVels[ networkClientIndex - 1].velocity_2d_mps;
+         } else {
+            position_2d_m = new wS.Vec2D(0,0);
+            velocity_2d_mps = new wS.Vec2D(0,0);
+            randomPandV( position_2d_m, velocity_2d_mps);
+         }
          new cP.Puck( position_2d_m, velocity_2d_mps, cP.Puck.hostPars);
          networkClientIndex++;
       }
@@ -965,7 +975,7 @@ window.pP = (function() {
          this.rotateJetByClient( deltaT_s);
          
          // Fire the jet flame: if on (w key down), draw it, and calculate jet forces.
-         if (this.client.key_w == "D") {
+         if ((this.client.key_w == "D") && ( ! this.jetOff)) {
             this.puck.jet_force_2d_N = this.rel_position_2d_m.scaleBy( -this.jet_force_N * this.throttle / this.length_m);
             // Set the length of the jet flame to be proportional to the strength of the jet.
             this.rotateJetAndScaleFlameToThis( this.puck.jet_force_2d_N.scaleBy(-1));
@@ -982,6 +992,10 @@ window.pP = (function() {
             this.drawTube( drawingContext);
             this.drawFlame( drawingContext);
          }
+         if (gW.getDemoVersion().includes('tug-of-log')) {
+            this.drawNoseCone( drawingContext);
+         }
+
       // Jet flame is controlled to be on/off for human (non NPC) users
       } else {
          // Always draw the tube and nose cone.
@@ -989,7 +1003,7 @@ window.pP = (function() {
          this.drawNoseCone( drawingContext);
          
          // Fire the jet flame: if on (w key down), draw it, and calculate jet forces.
-         if (this.client.key_w == "D") {
+         if ((this.client.key_w == "D") && ( ! this.jetOff)) {
             this.drawFlame( drawingContext);
          }
       }
@@ -1093,7 +1107,7 @@ window.pP = (function() {
          var bullet = new cP.Puck( bulletStartPosition_2d_m, absoluteVel_2D_mps, 
             {'radius_m':0.04, 'bullet':true, 'color':this.client.color, 'colorSource':true, 'borderWidth_px':1, 'clientNameOfShooter':this.client.name, 
              'ageLimit_ms':bulletAgeLimit_ms, 'restitution_fixed':true, 'restitution':this.puck.bullet_restitution, 'friction_fixed':true, 'friction':0.0,
-             'groupIndex':this.puck.groupIndex});
+             'groupIndex':this.puck.groupIndex, 'categoryBits':this.puck.bullet_categoryBits, 'maskBits':this.puck.bullet_maskBits});
          
          if (this.puck.cannibalize) {
             /*
@@ -1105,7 +1119,10 @@ window.pP = (function() {
             let area_bullet = Math.PI * Math.pow( bullet.radius_m, 2);
             let r_host_after = Math.pow( ((area_host - area_bullet) / Math.PI), 0.5);
             let radius_scaling_factor = r_host_after / this.puck.radius_m;
+            // This resize is part of the game (not an edit by the user), so don't let it change the edit flag that's reported to the leaderboard.
+            let pwsEdits = gW.aT.hack['pwsEdits'];
             this.puck.interpret_editCommand('thinner', radius_scaling_factor); // yes, thinner will reduce the radius
+            gW.aT.hack['pwsEdits'] = pwsEdits;
          }
          
          // Calculate the recoil impulse from firing the gun (opposite the direction of the bullet).
@@ -1228,7 +1245,7 @@ window.pP = (function() {
       
       // Cast and draw ray based on gun orientation.
       var scopeRayOn = (this.scopeTrigger == "D") || (this.scopeRotRateFrac != 0);
-      if ((this.client.name.slice(0,3) == 'NPC') || scopeRayOn) {
+      if (((this.client.name.slice(0,3) == 'NPC') || scopeRayOn) && ( ! this.rayCastOff)) {
          this.drawRayCastLine( drawingContext, deltaT_s);
       }
       

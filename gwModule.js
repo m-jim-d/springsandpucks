@@ -48,6 +48,7 @@ modules: filename and global nickname (i.e. window.nickname)
    piEngine.js (pE)
    puckPopper.js (pP)
    tableActs (tA)
+   tug-of-log.js (tL)
    twoThumbs.js (twoThumbs)
    utilities.js (uT)
    worldScreen.js (wS)
@@ -264,6 +265,8 @@ window.gW = (function() {
             cR.compareCaptureToFile({'fileName':'demo8b.js'});
          } else if (c.demoVersion == "8.c") {
             cR.compareCaptureToFile({'fileName':'demo8c.js'});
+         } else if (c.demoVersion == "8.c.tug-of-log") {
+            cR.compareCaptureToFile({'fileName':'demo8c-tug-of-log.js'});
          } else if (c.demoVersion == "8.d") {
             cR.compareCaptureToFile({'fileName':'demo8d.js'});
          } else if (c.demoVersion == "8.e") {
@@ -765,6 +768,9 @@ window.gW = (function() {
       } else if (uT.oneOfThese(['basketball'], c.demoVersion)) {
          bpH.checkTimeLimit();
       
+      } else if (c.demoVersion.includes('tug-of-log')) {
+         tL.updateGame();
+      
       } else if (((c.demoIndex == 7 || c.demoIndex == 8)) && ( ! pP.getNpcSleep())) {
          pP.checkForPuckPopperWinnerAndReport();
       }
@@ -776,7 +782,13 @@ window.gW = (function() {
          if (client.puck) {
             // Tell the NPCs what to do.
             if (client.name.slice(0,3) == 'NPC') {
-               if ( ! pP.getNpcSleep()) pP.thinkForNPC( client, c.deltaT_s);
+               if ( ! pP.getNpcSleep()) {
+                  if (c.demoVersion.includes('tug-of-log')) {
+                     tL.thinkForDrone( client, c.deltaT_s);
+                  } else {
+                     pP.thinkForNPC( client, c.deltaT_s);
+                  }
+               }
             }
             // Respond to client controls, calculate corresponding jet and gun recoil forces, and draw.
             client.puck.jet.update( c.deltaT_s);
@@ -863,6 +875,8 @@ window.gW = (function() {
          wall.draw( ctx);
       });
       
+      if (c.demoVersion.includes('tug-of-log')) tL.drawField( ctx);
+      
       if (c.demoVersion.slice(0,3) == "3.d") {
          cT.Client.applyToAll( client => {
             gB.drawPathAfterShot( ctx, client);
@@ -879,6 +893,8 @@ window.gW = (function() {
          puck_mF.updateState();
          puck_mF.draw( ctx);
       });
+      
+      if (c.demoVersion.includes('tug-of-log')) tL.drawFlag( ctx);
       
       // Select all springs where both ends are connected to pucks/pins in the multiselect map.
       cP.Spring.findAll_InMultiSelect( spring => {if (spring.name != hostMSelect.candidateReportPasteDelete) spring.selected = true});

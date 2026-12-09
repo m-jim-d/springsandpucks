@@ -54,10 +54,12 @@ window.lB = (function() {
       let timeCell_id = 'timesCell' + m_leaderBoardIndex;
       let scoreOrTime_id = 'scoreOrTime' + m_leaderBoardIndex;
       let leaderBoardReportHTML, rankString;
+      // No ranking line if nothing was submitted (a query from the chat field, or the report after a game with no human winner).
+      let rankWanted = ! ["reportOnly","reportNoSubmit"].includes( outputMode);
       
       // Simplify the reporting for Jello Madness because there is only the time-based result (no scoring result).
       if (dS.demoVersionIndex( gameVersion) == 6) {
-         if (outputMode != "reportOnly") {
+         if (rankWanted) {
             rankString = "On a time basis, " + lbResp.userName + " placed " + lbResp.timeSortedResults.userRank + ' of ' + lbResp.timeSortedResults.scoreCount + 
                                 ", " + lbResp.timeSortedResults.winTime + " seconds.</br><br class='score'></br>";
          } else {
@@ -65,8 +67,24 @@ window.lB = (function() {
          }
          leaderBoardReportHTML = "Leader Board Report: " + gameVersion + "</br><br class='score'>" + rankString;
          
+      // Tug of Log is also only a time-based result (no scoring result). But, like Puck Popper, mouse and npc-sleep usage are checked.
+      } else if (gameVersion.includes('tug-of-log')) {
+         rankString = "";
+         if (rankWanted) {
+            // Use the time-sorted rank for this check (zero scores are not ranked in the score-sorted results).
+            if (lbResp.timeSortedResults.winTime == '') {
+               // nothing to rank (e.g. a popped puck)
+            } else if (lbResp.timeSortedResults.userRank == 'mouse or npcSleep usage') {
+               rankString = lbResp.userName + ", " + lbResp.timeSortedResults.winTime + " seconds, is not ranked (mouse or npc-sleep used).</br><br class='score'></br>";
+            } else {
+               rankString = "On a time basis, " + lbResp.userName + " placed " + lbResp.timeSortedResults.userRank + ' of ' + lbResp.timeSortedResults.scoreCount + 
+                                ", " + lbResp.timeSortedResults.winTime + " seconds.</br><br class='score'></br>";
+            }
+         }
+         leaderBoardReportHTML = "Leader Board Report: " + gameVersion + "</br><br class='score'>" + rankString;
+         
       } else {
-         if (outputMode != "reportOnly") {
+         if (rankWanted) {
             if (lbResp.userRank != 'mouse or npcSleep usage') {
                rankString = "Highest human scorer, " + lbResp.userName + ', placed ' + lbResp.userRank + ' of ' + lbResp.scoreCount + ' with a score of ' + lbResp.userScore + ". ";
                if (lbResp.timeSortedResults.winTime != '') {
@@ -215,6 +233,22 @@ window.lB = (function() {
             "<td class='leaderboardHeader' title='inverse of the physics timestep'>ipt</td>" +
             "<td class='leaderboardHeader' title='" +editColumnTitle+ "'>edit</td>" +
             "</tr>";
+      // Tug of Log (the Puck Popper columns, without the score)
+      } else if (gameVersion.includes('tug-of-log')) {
+         var tableString = "<table class='" + tableClass + "'><tr align='right'>" +
+            "<td class='leaderboardHeader'></td>" +
+            "<td class='leaderboardHeader' title='client name \n or \nnickname (client name)'>name</td>" +
+            "<td class='leaderboardHeader' title='seconds to win game (log past the end line)' " +style_winTime+ ">time</td>" +
+            "<td class='leaderboardHeader' title='human players'>p</td>" +
+            "<td class='leaderboardHeader' title='drones'>d</td>" +
+            "<td class='leaderboardHeader' title='monitor frames per second'>fps</td>" +
+            "<td class='leaderboardHeader' title='inverse of the physics timestep'>ipt</td>" +
+            "<td class='leaderboardHeader' title='virtual gamepad was used during game'>vp</td>" +
+            "<td class='leaderboardHeader' title='friendly fire was prevented during game'>nf</td>" +
+            "<td class='leaderboardHeader' title='mouse usage'>m</td>" +
+            "<td class='leaderboardHeader' title='sleeping drones'>sl</td>" +
+            "<td class='leaderboardHeader' title='" +editColumnTitle+ "'>edit</td>" +
+            "</tr>";
       // Puck Popper      
       } else if ([7,8].includes( dS.demoVersionIndex( gameVersion))) {
          var tableString = "<table class='" + tableClass + "'><tr align='right'>" +
@@ -279,6 +313,22 @@ window.lB = (function() {
                "<td class='leaderboardScore'                       >" + score['hzPhysics'] + "</td>" +
                "<td class='leaderboardScore edits'                 >" + score['editorUsage'] + "</td>" +
                "</tr>";
+         // Tug of Log
+         } else if (gameVersion.includes('tug-of-log')) {
+            tableString += "<tr align='right' " + rowStyle + ">" + 
+               "<td class='leaderboardIndex'>" + rowIndex + "</td>" +
+               "<td class='leaderboardName'                        >" + score['userName'].replace('(host)','(h)') + "</td>" +
+               "<td class='leaderboardScore' " +style_winTime_td+ ">" + timeResult +                                "</td>" +
+               "<td class='leaderboardScore'                       >" + score['nPeople'] + "</td>" +
+               "<td class='leaderboardScore'                       >" + score['nDrones'] + "</td>" +
+               "<td class='leaderboardScore'                       >" + score['frMonitor'] + "</td>" +
+               "<td class='leaderboardScore'                       >" + score['hzPhysics'] + "</td>" +
+               "<td class='leaderboardScore xmarks'                >" + score['virtualGamePad'] + "</td>" +
+               "<td class='leaderboardScore xmarks'                >" + score['noFriendlyFire'] + "</td>" +
+               "<td class='leaderboardScore xmarks'                >" + score['mouse'] + "</td>" +
+               "<td class='leaderboardScore xmarks'                >" + score['npcSleep'] + "</td>" +
+               "<td class='leaderboardScore edits'                 >" + score['editorUsage'] + "</td>" +
+               "</tr>";
          // Puck Popper
          } else {
             tableString += "<tr align='right' " + rowStyle + ">" + 
@@ -340,10 +390,12 @@ window.lB = (function() {
 
 
       let outputMode;
-      if (mode == "reportOnly") {
+      // Both of these get a report from the server without adding a record. "reportOnly" is the query from the chat field.
+      // "reportNoSubmit" follows a game summary (the report goes into the placeholder there).
+      if (["reportOnly","reportNoSubmit"].includes( mode)) {
+         outputMode = mode;
          mode = "report";
          userName = "reportOnly";
-         outputMode = "reportOnly";
       } else {
          outputMode = mode;
       }
@@ -467,6 +519,16 @@ window.lB = (function() {
       }
    }
    
+   // Use this, after reportGameResults, when there's nothing to submit (e.g. the drones win). The leaderboard report is 
+   // added to the game summary, with no ranking line.
+   function reportWithoutSubmission() {
+      let reportCounter = hC.gb.gameReportCounter;
+      let peopleClients = [];
+      peopleClients.push( {'score':0, 'rawName':'none', 'nickName':'none', 'name':'none', 'virtualGamePad':'none', 'winner':'none', 'mouse':'none', 'npcSleep':'none', 'randomIndex':0} );                       
+      
+      sendScoreToSpreadSheet('reportNoSubmit', 0, peopleClients, gW.getDemoVersion(), 0, 0, 60, 60, 'x', '', reportCounter);
+   }
+   
    function requestReportOnly( gameName) {
       // Flood guard: ignore a new chat query while one is still pending (prevents overloading the
       // leaderboard with rapid/prank lb::current requests). Released in the fetch chain's .finally.
@@ -491,7 +553,10 @@ window.lB = (function() {
       let gameName;
       let demoBase = gW.getDemoVersion().slice(0,3);
       let demoIndex = gW.getDemoIndex();
-      if ([7,8].includes( demoIndex)) {
+      let tugOfLog = gW.getDemoVersion().includes('tug-of-log');
+      if (tugOfLog) {
+         gameName = 'Tug of Log';
+      } else if ([7,8].includes( demoIndex)) {
          gameName = 'Puck Popper';
       } else if (['6.a','6.d'].includes( demoBase)) {
          gameName = 'Jello Madness';
@@ -539,14 +604,15 @@ window.lB = (function() {
             "<td class='score'>" + score['virtualGamePad'] + "</td>" +
             "</tr>";
          }
-      // Puck Popper
+      // Puck Popper (and Tug of Log, which is time based, no score column)
       } else {
          cT.Client.scoreSummary.sort((a, b) => b['score'] - a['score']);
+         let timeTitle = (tugOfLog) ? 'seconds to win game (log past the end line)' : 'seconds to win game (last puck standing)';
          var summaryString = firstLine + 
             "<table class='score'><tr align='right'>" +
             "<td class='scoreHeader' title='client name \n or \nnickname (client name)'>name</td>" +
-            "<td class='scoreHeader' title='seconds to win game (last puck standing)'>time</td>" +
-            "<td class='scoreHeader' title='" +scoreTip()+ "'>score</td>" +
+            "<td class='scoreHeader' title='" + timeTitle + "'>time</td>" +
+            ((tugOfLog) ? "" : "<td class='scoreHeader' title='" +scoreTip()+ "'>score</td>") +
             "<td class='scoreHeader' title='mouse usage in the canvas area'>m</td>" +
             "<td class='scoreHeader' title='NPCs have been sleeping (ctrl-q)'>sl</td>" +
             "<td class='scoreHeader' title='virtual gamepad used during game'>vgp</td>" + 
@@ -558,7 +624,7 @@ window.lB = (function() {
             summaryString += "<tr align='right'>" + 
             "<td class='score'>" + score['name']     + "</td>" + 
             "<td class='score'>" + score['winner']   + "</td>" + 
-            "<td class='score'>" + score['score']    + "</td>" + 
+            ((tugOfLog) ? "" : "<td class='score'>" + score['score']    + "</td>") + 
             "<td class='score'>" + score['mouse']    + "</td>" +
             "<td class='score'>" + score['npcSleep'] + "</td>" +
             "<td class='score'>" + score['virtualGamePad'] + "</td>" +
@@ -601,6 +667,7 @@ window.lB = (function() {
       // Methods
       'reportGameResults': reportGameResults,
       'submitScoresThenReport': submitScoresThenReport,
+      'reportWithoutSubmission': reportWithoutSubmission,
       'requestReportOnly':requestReportOnly
    };
 

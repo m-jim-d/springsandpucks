@@ -819,10 +819,15 @@ window.tA = (function() {
          gB.toggleProjectileForecast();
          
       } else if (tableAction == "toggle-SCM-display") {
-         gW.set_displaySCM( ! gW.get_displaySCM()); // System Center of Mass for all pucks
+         // A restored capture's DSCM setting (true or false) overrides displaySCM. So toggle what's currently showing, and take control back from the capture.
+         let showingSCM = (gW.get_captureDSCM() === null) ? gW.get_displaySCM() : gW.get_captureDSCM();
+         gW.set_captureDSCM( null);
+         gW.set_displaySCM( ! showingSCM); // System Center of Mass for all pucks
+         gW.messages['help'].newMessage('System center of mass (SCM) display: [base,yellow]' + (( ! showingSCM) ? 'ON' : 'OFF') + '[base]', 1.5);
          
       } else if (tableAction == "toggle-MSC-display") {
          gW.set_displayMSC( ! gW.get_displayMSC()); // Multi-Select Center
+         gW.messages['help'].newMessage('Multi-select center (MSC) display: [base,yellow]' + ((gW.get_displayMSC()) ? 'ON' : 'OFF') + '[base]', 1.5);
          
       } else if (tableAction == "toggle-E-p-L-report") {
          // Energy (E), Momentum (p), and Angular Momentum (L) report

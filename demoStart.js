@@ -1180,6 +1180,7 @@ window.dS = (function() {
          }
          pP.createPucksForNetworkClients( canvas, networkPuckTemplate, cT.Client.startingPandV);
          pP.preGameSetUp( 8);
+         if (c.demoVersion.includes('tug-of-log')) tL.initializeGame();
          
          // Removing the old version of 8c (similar to 8b). 
          // File is still out there for running from a URL query string. Old one runs as 8f now.

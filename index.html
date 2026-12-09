@@ -72,43 +72,44 @@
    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
    </script>
 
-   <script src="Box2D.js?v=237"></script>
+   <script src="Box2D.js?v=239"></script>
 
-   <script src="utilities.js?v=237"></script>
-   <script src="pageStuff.js?v=238"></script>
-   <script src="worldScreen.js?v=237"></script>
+   <script src="utilities.js?v=239"></script>
+   <script src="pageStuff.js?v=239"></script>
+   <script src="worldScreen.js?v=239"></script>
 
-   <script src="drawFunc.js?v=237"></script>
-   <script src="consAndPros.js?v=237"></script>
-   <script src="clientProto.js?v=237"></script>
-   <script src="piEngine.js?v=237"></script>
+   <script src="drawFunc.js?v=239"></script>
+   <script src="consAndPros.js?v=239"></script>
+   <script src="clientProto.js?v=239"></script>
+   <script src="piEngine.js?v=239"></script>
 
-   <script src="tableActs.js?v=237"></script>
-   <script src="multiSelect.js?v=237"></script>
-   <script src="gwModule.js?v=237"></script>
+   <script src="tableActs.js?v=239"></script>
+   <script src="multiSelect.js?v=239"></script>
+   <script src="gwModule.js?v=239"></script>
 
-   <script src="demoStart.js?v=237"></script>
-   <script src="eventsHost.js?v=237"></script>
-   <script src="boxStuff.js?v=237"></script>
+   <script src="demoStart.js?v=239"></script>
+   <script src="eventsHost.js?v=239"></script>
+   <script src="boxStuff.js?v=239"></script>
 
    <!-- for testing: load client via script element
    <script src="https://triquence-ca88d70f0e55.herokuapp.com/socket.io/socket.io.js"></script>
    -->
-   <script src="hostAndClient.js?v=237"></script>
-   <script src="eventsNonHost.js?v=237"></script>
+   <script src="hostAndClient.js?v=239"></script>
+   <script src="eventsNonHost.js?v=239"></script>
 
-   <script src="captureRestore.js?v=237"></script>
-   <script src="leaderBoard.js?v=237"></script>
-   <script src="ghostBall.js?v=237"></script>
-   <script src="puckPopper.js?v=237"></script>
-   <script src="jelloMadness.js?v=237"></script>
-   <script src="bpHoops.js?v=237"></script>
-   <script src="monkeyHunt.js?v=237"></script>
+   <script src="captureRestore.js?v=239"></script>
+   <script src="leaderBoard.js?v=239"></script>
+   <script src="ghostBall.js?v=239"></script>
+   <script src="puckPopper.js?v=239"></script>
+   <script src="jelloMadness.js?v=239"></script>
+   <script src="bpHoops.js?v=239"></script>
+   <script src="monkeyHunt.js?v=239"></script>
+   <script src="tug-of-log.js?v=239"></script>
 
    <!-- put a capture into the page level global: demo_6_fromFile -->
-   <script src="demo6.js?v=237"></script>
+   <script src="demo6.js?v=239"></script>
    <!-- put a capture into the page level global: demo_8_fromFile -->
-   <script src="demo8.js?v=237"></script>
+   <script src="demo8.js?v=239"></script>
    <!--
    <script src="demo2b.js"></script>
    -->
@@ -157,6 +158,7 @@
       <img id="wheel" src="assets/sprites/wheel1.png" width="50" height="50" title="wheel">
       <img id="monkey" src="assets/sprites/monkey.png" width="335" height="481" title="monkey">
       <img id="basketball" src="assets/sprites/basketball.png" width="50" height="50" title="basketball">
+      <img id="tree-log" src="assets/sprites/tree-log.png" width="1290" height="612" title="tree-log">
 
       <!--
       <img id="R1" src="images/R1.png" width="687" height="888" title="R1-name">
@@ -2176,6 +2178,20 @@ to rejoin the room under a new nickname (chat input).">Create</button>
                   <a onclick="cR.demoStart_fromCapture(8, {'fileName':'demo8e.js'})">8e</a> has no gun recoil.
                   These versions of Puck Popper are the most challenging to play.
                   <br><br>
+                  In the <a onclick="cR.demoStart_fromCapture(8, {'fileName':'demo8c-tug-of-log.js'})">Tug of Log</a> game,
+                  client pucks play a game similar to tug-of-war.
+                  Use jet thrust and gun impulse force to move the log.
+                  <details>
+                     <summary title="things that help you strategize">Details:</summary>
+                     <ul>
+                        <li>Puck jets are disabled for the first 11 seconds.</li>
+                        <li>The system's center of mass (SCOM) is shown as a small circle with crosshairs.</li>
+                        <li>Bullets do not collide with the log, walls, or the shooter's puck and have a 60s life.</li>
+                        <li>With no external forces, the SCOM remains stationary until the jets are activated, bullets age out, 
+                            or pucks bump into the walls.</li>
+                     </ul>
+                  </details>
+                  <br>
                   <hr><br>
 
                   <span id="d9"><strong>Demo #9</strong> <a onclick="cR.clearState();dS.demoStart(9)">9a</a> animates
