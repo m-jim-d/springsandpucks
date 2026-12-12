@@ -23,8 +23,8 @@ IF %help%==on (
 ) ELSE (
    IF %copy%==on (
       robocopy C:\Users\Jim\Documents\webcontent\root-50webs  C:\Users\Jim\Documents\webcontent\github-website\springsandpucks ^
-                  /XD .git ^
-                  /XF .gitignore .htaccess publish.bat copyutilities.bat README.md ARCHITECTURE.md USER-MANUAL.md RUNBOOK.md LICENSE.txt socketio-chat* Box2D-* youTube* session* aoc* ^
+                  /XD .git __pycache__ ^
+                  /XF .gitignore .htaccess publish.bat copyutilities.bat README.md ARCHITECTURE.md USER-MANUAL.md RUNBOOK.md CLAUDE.md LICENSE.txt socketio-chat* Box2D-* youTube* session* aoc* ^
                   /MIR /R:3 /W:5
    ) ELSE (
       ECHO(
