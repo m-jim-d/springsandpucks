@@ -159,6 +159,7 @@ The `demo*.js` files in the repo are captured states wrapped as JS assignments. 
 | **Bipartisan Hoops** | Basketball with spring-loaded physics. Team-based. |
 | **Monkey Hunt** | Catch/hit moving targets with a launched puck. |
 | **Jello Madness** | Spring-chain sandbox and puzzle mode. |
+| **Tug of Log** | Tug-of-war: your team of jet pucks, tethered to a log, pulls against a team of drones. |
 
 Games are selected from the demo panel or via number keys.
 
@@ -198,6 +199,20 @@ On **touchscreen**: the **Two-Thumbs virtual game pad** (started from the client
 ### Monkey Hunt
 
 - **`b`** (or second finger on touch) — fine-adjust cursor mode.
+
+### Tug of Log
+
+Start it from the **Tug of Log** link in the demo 8 section of the panel (capture `demo8c.tug-of-log.js`). After a game, press **`8`** to play again.
+
+- **Teams:** the human pucks (host and network clients) are tethered by ropes to the right end of a log. The same number of drones is tethered to the left end.
+- **Goal:** drag the center of the log past your end line, 3 m from where it starts. The score line shows the time and how far the log has moved.
+- **Controls:** the Puck Popper keys: move with `w`, `a`, `d`, `s`; shoot with `i`, `j`, `l`, `k`; shield with the spacebar. Jet thrust and gun recoil both move the log.
+- **Jets are disabled for the first 11 seconds.**
+- Client pucks are in cannibalize mode: a puck shrinks as it fires, so the system's center of mass (drawn as a small circle with crosshairs) is not changed by shooting.
+- Bullets don't collide with the log, the walls or the shooter's puck, and they last 60 s.
+- Drones start by shooting at the humans. Once the log is halfway to the drones' end line, they switch to shooting past the humans, using the recoil to pull.
+- **`ctrl-q`** puts the drones to sleep, which stops their pulling and shooting.
+- A human win submits the winning time to the leaderboard. A drone win shows the game summary but submits nothing.
 
 ---
 

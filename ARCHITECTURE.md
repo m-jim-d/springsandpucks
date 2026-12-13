@@ -64,6 +64,7 @@ All project JS files use an IIFE that attaches a singleton to `window` under a s
 | `jelloMadness.js` | `jM` | Jello Madness game module |
 | `bpHoops.js` | `bpH` | Bipartisan Hoops game module |
 | `monkeyHunt.js` | `mH` | Monkey Hunt game module |
+| `tug-of-log.js` | `tL` | Tug of Log game module |
 | `demo*.js` | — | Captured demo state files (JSON wrapped in JS) |
 
 The canonical nickname list is maintained near the top of `gwModule.js`.

@@ -1501,7 +1501,7 @@ body .il { color: #666 } /* Literal.Number.Integer.Long */
 <span class="w">         </span><span class="p">}</span>
 <span class="w">      </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nx">capture</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span><span class="w">   </span>
 <span class="w">      </span>
-<span class="w">      </span><span class="c1">// NickName fields in help panel for Puck Popper, Ghost Ball, Monkey Hunt, and Bipartisan Hoops.</span>
+<span class="w">      </span><span class="c1">// NickName fields in help panel for Jello Madness, Puck Popper, Ghost Ball, Monkey Hunt, and Bipartisan Hoops.</span>
 <span class="w">      </span><span class="nx">$</span><span class="p">(</span><span class="s1">&#39;input.nickNameField&#39;</span><span class="p">).</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;keyup blur&#39;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;Enter&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">blur</span><span class="p">();</span>
@@ -1540,6 +1540,9 @@ body .il { color: #666 } /* Literal.Number.Integer.Long */
 <span class="w">                     </span><span class="p">}</span>
 <span class="w">                  </span><span class="p">}</span>
 <span class="w">                  </span>
+<span class="w">               </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;nn_jello-madness&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                  </span><span class="nx">dS</span><span class="p">.</span><span class="nx">demoStart</span><span class="p">(</span><span class="mf">6</span><span class="p">);</span>
+<span class="w">                  </span>
 <span class="w">               </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;nn_popper7&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                  </span><span class="nx">dS</span><span class="p">.</span><span class="nx">demoStart</span><span class="p">(</span><span class="mf">7</span><span class="p">);</span>
 <span class="w">                  </span>
@@ -1547,7 +1550,7 @@ body .il { color: #666 } /* Literal.Number.Integer.Long */
 <span class="w">                  </span><span class="nx">dS</span><span class="p">.</span><span class="nx">demoStart</span><span class="p">(</span><span class="mf">8</span><span class="p">);</span>
 <span class="w">               </span><span class="p">}</span>
 <span class="w">               </span>
-<span class="w">               </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s1">&#39;nn_popper7&#39;</span><span class="p">)</span><span class="w"> </span><span class="nx">eVN</span><span class="p">.</span><span class="nx">changeFullScreenMode</span><span class="p">(</span><span class="w"> </span><span class="nx">canvas</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;on&#39;</span><span class="p">);</span>
+<span class="w">               </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;nn_jello-madness&#39;</span><span class="p">,</span><span class="s1">&#39;nn_popper7&#39;</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">id</span><span class="p">))</span><span class="w"> </span><span class="nx">eVN</span><span class="p">.</span><span class="nx">changeFullScreenMode</span><span class="p">(</span><span class="w"> </span><span class="nx">canvas</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;on&#39;</span><span class="p">);</span>
 <span class="w">               </span>
 <span class="w">            </span><span class="p">},</span><span class="w"> </span><span class="mf">100</span><span class="p">);</span>
 <span class="w">            </span>

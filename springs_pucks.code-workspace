@@ -8,6 +8,9 @@
         },
         {
             "path": "../pet/pet-dev"
+        },
+        {
+            "path": "../github-website/springsandpucks"
         }
     ],
     "settings": {

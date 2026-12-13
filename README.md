@@ -102,6 +102,7 @@ The `<head>` of `index.html` loads scripts in a deliberate order so later module
   - `jelloMadness.js` (`jM`)
   - `bpHoops.js` (`bpH`)
   - `monkeyHunt.js` (`mH`)
+  - `tug-of-log.js` (`tL`)
   - plus many `demo*.js` capture files
 
 The canonical list of modules + nicknames is maintained in `gwModule.js`.
