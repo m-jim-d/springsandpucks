@@ -2220,9 +2220,14 @@ window.cP = (function() {
       this.strength_Npm = uT.setDefault( pars.strength_Npm, 0.5);  // 60.0
       this.unstretched_width_m = uT.setDefault( pars.unstretched_width_m, 0.025);
       
-      // Note that pucks have an attribute linDamp, with an effect similar to drag_c. Both can be
-      // used to model a drag force on the pucks at the end of the spring.
+      // Note that pucks have an attribute linDamp, with an effect similar to drag_c.
+      // Both can be used to model a drag force on the spring's puck(s). Both use
+      // the puck's absolute velocity to calculate the force. This spring attribute,
+      // drag_c, is useful when applying cursor forces to move/fling a puck; it helps
+      // to stabilize the puck movement, especially if the puck has zero linDamp.
       this.drag_c = uT.setDefault( pars.drag_c, 0.0);
+      // damper_Ns2pm2 uses the relative motion between the spring's two pucks 
+      // to calculate the damping force.
       this.damper_Ns2pm2 = uT.setDefault( pars.damper_Ns2pm2, 0.5);
       
       this.selected = uT.setDefault( pars.selected, false);
