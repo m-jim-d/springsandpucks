@@ -1,14 +1,26 @@
 demo_capture = {
    "demoIndex": 8,
    "demoVersion": "8.b",
-   "date": "7/6/2022, 4:40:20 PM",
+   "date": "12/16/2026, 10:15:49 PM",
+   "capturedAtFrame": 0,
    "canvasDimensions": {
       "width": 1250,
       "height": 950
    },
    "gravity": false,
    "comSelection": true,
+   "fullScreenDemo": false,
    "globalCompositeOperation": "source-over",
+   "EpL": {
+      "display": false,
+      "reportType": "EpL",
+      "COM": false,
+      "angularAxis_2d_m": {
+         "x": 1.75,
+         "y": 1.75
+      },
+      "DSCM": false
+   },
    "wallMapData": {
       "wall1": {
          "name": "wall1",
@@ -17,6 +29,12 @@ demo_capture = {
             "y": 9.5
          },
          "fence": true,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -24,7 +42,9 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 6.25,
-         "half_height_m": 0.05
+         "half_height_m": 0.05,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
       "wall2": {
          "name": "wall2",
@@ -33,6 +53,12 @@ demo_capture = {
             "y": 0
          },
          "fence": true,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -40,7 +66,9 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 6.25,
-         "half_height_m": 0.05
+         "half_height_m": 0.05,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
       "wall3": {
          "name": "wall3",
@@ -49,6 +77,12 @@ demo_capture = {
             "y": 4.739999999999998
          },
          "fence": true,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -56,7 +90,9 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 0.05,
-         "half_height_m": 4.75
+         "half_height_m": 4.75,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
       "wall4": {
          "name": "wall4",
@@ -65,6 +101,12 @@ demo_capture = {
             "y": 4.75
          },
          "fence": true,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -72,15 +114,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 0.05,
-         "half_height_m": 4.75
+         "half_height_m": 4.75,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall15": {
-         "name": "wall15",
+      "wall5": {
+         "name": "wall5",
          "position_2d_m": {
             "x": 7.12,
             "y": 7.19
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -88,15 +138,23 @@ demo_capture = {
          "angle_r": -3.141592653589786,
          "angularSpeed_rps": 0,
          "half_width_m": 3.6166844844090758,
-         "half_height_m": 0.029272162268216002
+         "half_height_m": 0.029272162268216002,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall17": {
-         "name": "wall17",
+      "wall6": {
+         "name": "wall6",
          "position_2d_m": {
             "x": 6.912327412552637,
             "y": 1.3339279073672081
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -104,15 +162,23 @@ demo_capture = {
          "angle_r": 61.44776255183517,
          "angularSpeed_rps": -0.0007963267948958019,
          "half_width_m": 0.25571322221196974,
-         "half_height_m": 0.008100000000000001
+         "half_height_m": 0.01,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall21": {
-         "name": "wall21",
+      "wall7": {
+         "name": "wall7",
          "position_2d_m": {
             "x": 6.726213775652127,
             "y": 1.5839387574893562
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -120,15 +186,23 @@ demo_capture = {
          "angle_r": 24.47659325733344,
          "angularSpeed_rps": -2.7755575615628914e-17,
          "half_width_m": 0.28412580245774416,
-         "half_height_m": 0.01441951211866208
+         "half_height_m": 0.01441951211866208,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall31": {
-         "name": "wall31",
+      "wall8": {
+         "name": "wall8",
          "position_2d_m": {
             "x": 1.28,
             "y": 6.41
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -136,15 +210,23 @@ demo_capture = {
          "angle_r": -3.912361145425357,
          "angularSpeed_rps": 0,
          "half_width_m": 0.5402146485485896,
-         "half_height_m": 0.010718051533042474
+         "half_height_m": 0.010718051533042474,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall35": {
-         "name": "wall35",
+      "wall9": {
+         "name": "wall9",
          "position_2d_m": {
             "x": 6.840149149252705,
             "y": 1.4367506397892662
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -152,15 +234,23 @@ demo_capture = {
          "angle_r": 61.79608133880673,
          "angularSpeed_rps": -0.0007963267948958019,
          "half_width_m": 0.28412580245774416,
-         "half_height_m": 0.007859421900000005
+         "half_height_m": 0.01,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall36": {
-         "name": "wall36",
+      "wall10": {
+         "name": "wall10",
          "position_2d_m": {
             "x": 6.5880392093247835,
             "y": 1.678332766149935
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -168,15 +258,23 @@ demo_capture = {
          "angle_r": 62.492588152752376,
          "angularSpeed_rps": -0.0007963267948958019,
          "half_width_m": 0.31569533606416017,
-         "half_height_m": 0.009900000000000003
+         "half_height_m": 0.01,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall37": {
-         "name": "wall37",
+      "wall11": {
+         "name": "wall11",
          "position_2d_m": {
             "x": 0.9600000000000002,
             "y": 1.2999999999999994
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -184,15 +282,23 @@ demo_capture = {
          "angle_r": -4.700629685219251,
          "angularSpeed_rps": 0,
          "half_width_m": 4.07889340149898,
-         "half_height_m": 0.017106320847495294
+         "half_height_m": 0.017106320847495294,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall38": {
-         "name": "wall38",
+      "wall12": {
+         "name": "wall12",
          "position_2d_m": {
             "x": 3.62,
             "y": 1.6
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -200,15 +306,23 @@ demo_capture = {
          "angle_r": -7.837140179924962,
          "angularSpeed_rps": 0,
          "half_width_m": 1.2866645284742673,
-         "half_height_m": 0.017623848145031432
+         "half_height_m": 0.017623848145031432,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall47": {
-         "name": "wall47",
+      "wall13": {
+         "name": "wall13",
          "position_2d_m": {
             "x": 8.910591632022703,
             "y": 2.0854263581931116
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -216,15 +330,23 @@ demo_capture = {
          "angle_r": 58.329731924973345,
          "angularSpeed_rps": -0.0007963267948958019,
          "half_width_m": 0.25571322221196974,
-         "half_height_m": 0.008100000000000001
+         "half_height_m": 0.01,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall48": {
-         "name": "wall48",
+      "wall14": {
+         "name": "wall14",
          "position_2d_m": {
             "x": 8.985206940374683,
             "y": 1.9843582041818375
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -232,15 +354,23 @@ demo_capture = {
          "angle_r": 58.67844690294302,
          "angularSpeed_rps": -0.0007963267948958019,
          "half_width_m": 0.28412580245774416,
-         "half_height_m": 0.007859421900000005
+         "half_height_m": 0.01,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall49": {
-         "name": "wall49",
+      "wall15": {
+         "name": "wall15",
          "position_2d_m": {
             "x": 9.102627849427405,
             "y": 1.8399354169670716
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -248,15 +378,23 @@ demo_capture = {
          "angle_r": 21.35890485024669,
          "angularSpeed_rps": -2.7755575615628914e-17,
          "half_width_m": 0.28412580245774416,
-         "half_height_m": 0.01441951211866208
+         "half_height_m": 0.01441951211866208,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall50": {
-         "name": "wall50",
+      "wall16": {
+         "name": "wall16",
          "position_2d_m": {
             "x": 9.243019143029196,
             "y": 1.7488710203481985
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -264,15 +402,23 @@ demo_capture = {
          "angle_r": 59.374343196640936,
          "angularSpeed_rps": -0.0007963267948958019,
          "half_width_m": 0.31569533606416017,
-         "half_height_m": 0.009900000000000003
+         "half_height_m": 0.01,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall55": {
-         "name": "wall55",
+      "wall17": {
+         "name": "wall17",
          "position_2d_m": {
             "x": 10.409999999999995,
             "y": 6.520000000000001
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -280,15 +426,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 1.0421982680641564,
-         "half_height_m": 0.02635380000000001
+         "half_height_m": 0.02635380000000001,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall56": {
-         "name": "wall56",
+      "wall18": {
+         "name": "wall18",
          "position_2d_m": {
             "x": 6.14236083984375,
             "y": 7.869861116409302
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -296,15 +450,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 2.636562989134216,
-         "half_height_m": 0.021780000000000004
+         "half_height_m": 0.021780000000000004,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall58": {
-         "name": "wall58",
+      "wall19": {
+         "name": "wall19",
          "position_2d_m": {
             "x": 1.7,
             "y": 3.66
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -312,15 +474,23 @@ demo_capture = {
          "angle_r": -4.700629685219246,
          "angularSpeed_rps": 0,
          "half_width_m": 2.384460307004622,
-         "half_height_m": 0.008558910449100007
+         "half_height_m": 0.01,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall60": {
-         "name": "wall60",
+      "wall20": {
+         "name": "wall20",
          "position_2d_m": {
             "x": 8.84,
             "y": 8.659861116409303
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -328,15 +498,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 2.6,
-         "half_height_m": 0.01938
+         "half_height_m": 0.01938,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall63": {
-         "name": "wall63",
+      "wall21": {
+         "name": "wall21",
          "position_2d_m": {
             "x": 0.46,
             "y": 6.38
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -344,15 +522,23 @@ demo_capture = {
          "angle_r": -2.4081329824062845,
          "angularSpeed_rps": 0,
          "half_width_m": 0.5942361134034486,
-         "half_height_m": 0.010399714684459582
+         "half_height_m": 0.010399714684459582,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall64": {
-         "name": "wall64",
+      "wall22": {
+         "name": "wall22",
          "position_2d_m": {
             "x": 11.43236083984375,
             "y": 8.3498611164093
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -360,15 +546,23 @@ demo_capture = {
          "angle_r": -7.837140179924965,
          "angularSpeed_rps": 0,
          "half_width_m": 0.323782331147727,
-         "half_height_m": 0.019386232959534577
+         "half_height_m": 0.019386232959534577,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall65": {
-         "name": "wall65",
+      "wall23": {
+         "name": "wall23",
          "position_2d_m": {
             "x": 11.472360839843747,
             "y": 5.479861116409301
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -376,15 +570,23 @@ demo_capture = {
          "angle_r": -7.837140179924955,
          "angularSpeed_rps": 0,
          "half_width_m": 1.703679959686623,
-         "half_height_m": 0.021324856255488037
+         "half_height_m": 0.021324856255488037,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall66": {
-         "name": "wall66",
+      "wall24": {
+         "name": "wall24",
          "position_2d_m": {
             "x": 7.889999999999999,
             "y": 3.7700000000000005
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -392,15 +594,23 @@ demo_capture = {
          "angle_r": -3.141592653589788,
          "angularSpeed_rps": 0,
          "half_width_m": 3.6166844844090758,
-         "half_height_m": 0.029272162268216002
+         "half_height_m": 0.029272162268216002,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall67": {
-         "name": "wall67",
+      "wall25": {
+         "name": "wall25",
          "position_2d_m": {
             "x": 9.439999999999994,
             "y": 5.150000000000001
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -408,15 +618,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 0.971396891311281,
-         "half_height_m": 0.021780000000000004
+         "half_height_m": 0.021780000000000004,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall68": {
-         "name": "wall68",
+      "wall26": {
+         "name": "wall26",
          "position_2d_m": {
             "x": 5.290000000000001,
             "y": 5.870000000000002
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -424,15 +642,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 1.0421982680641564,
-         "half_height_m": 0.02635380000000001
+         "half_height_m": 0.02635380000000001,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall69": {
-         "name": "wall69",
+      "wall27": {
+         "name": "wall27",
          "position_2d_m": {
             "x": 6.350000000000002,
             "y": 5.879999999999999
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -440,15 +666,23 @@ demo_capture = {
          "angle_r": -7.837140179924981,
          "angularSpeed_rps": 0,
          "half_width_m": 0.6276919699811,
-         "half_height_m": 0.02069148669984379
+         "half_height_m": 0.02069148669984379,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall70": {
-         "name": "wall70",
+      "wall28": {
+         "name": "wall28",
          "position_2d_m": {
             "x": 3.55,
             "y": 5.470000000000001
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -456,15 +690,23 @@ demo_capture = {
          "angle_r": -7.837140179924938,
          "angularSpeed_rps": 0,
          "half_width_m": 1.686643160089757,
-         "half_height_m": 0.023457341881036844
+         "half_height_m": 0.023457341881036844,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall71": {
-         "name": "wall71",
+      "wall29": {
+         "name": "wall29",
          "position_2d_m": {
             "x": 4.270000000000001,
             "y": 6.170000000000003
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -472,15 +714,23 @@ demo_capture = {
          "angle_r": -7.837140179924976,
          "angularSpeed_rps": 0,
          "half_width_m": 0.29876842821606914,
-         "half_height_m": 0.020484571832845352
+         "half_height_m": 0.020484571832845352,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall72": {
-         "name": "wall72",
+      "wall30": {
+         "name": "wall30",
          "position_2d_m": {
             "x": 5.24,
             "y": 6.86
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -488,15 +738,23 @@ demo_capture = {
          "angle_r": -7.837140179924969,
          "angularSpeed_rps": 0,
          "half_width_m": 0.3048346375023662,
-         "half_height_m": 0.021111607692933156
+         "half_height_m": 0.021111607692933156,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall73": {
-         "name": "wall73",
+      "wall31": {
+         "name": "wall31",
          "position_2d_m": {
             "x": 9.38,
             "y": 6.2
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -504,15 +762,23 @@ demo_capture = {
          "angle_r": -7.837140179924974,
          "angularSpeed_rps": 0,
          "half_width_m": 0.33870515278040686,
-         "half_height_m": 0.021111607692933156
+         "half_height_m": 0.021111607692933156,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall74": {
-         "name": "wall74",
+      "wall32": {
+         "name": "wall32",
          "position_2d_m": {
             "x": 7.349999999999999,
             "y": 4.470000000000001
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -520,15 +786,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 2.9889954416603923,
-         "half_height_m": 0.021780000000000004
+         "half_height_m": 0.021780000000000004,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall75": {
-         "name": "wall75",
+      "wall33": {
+         "name": "wall33",
          "position_2d_m": {
             "x": 6.8599999999999985,
             "y": 5.250000000000001
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -536,15 +810,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 0.49848020080045513,
-         "half_height_m": 0.021780000000000004
+         "half_height_m": 0.021780000000000004,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall76": {
-         "name": "wall76",
+      "wall34": {
+         "name": "wall34",
          "position_2d_m": {
             "x": 9.879999999999999,
             "y": 5.830000000000001
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -552,15 +834,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 0.5214546821367259,
-         "half_height_m": 0.021780000000000004
+         "half_height_m": 0.021780000000000004,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall77": {
-         "name": "wall77",
+      "wall35": {
+         "name": "wall35",
          "position_2d_m": {
             "x": 5.300000000000001,
             "y": 4.81
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -568,15 +858,23 @@ demo_capture = {
          "angle_r": -7.8371401799249725,
          "angularSpeed_rps": 0,
          "half_width_m": 0.30483463750236617,
-         "half_height_m": 0.021111607692933156
+         "half_height_m": 0.021111607692933156,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall78": {
-         "name": "wall78",
+      "wall36": {
+         "name": "wall36",
          "position_2d_m": {
             "x": 7.349999999999996,
             "y": 4.849999999999999
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -584,15 +882,23 @@ demo_capture = {
          "angle_r": -7.837140179924979,
          "angularSpeed_rps": 0,
          "half_width_m": 0.37257566805844755,
-         "half_height_m": 0.019192370629939233
+         "half_height_m": 0.019192370629939233,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall79": {
-         "name": "wall79",
+      "wall37": {
+         "name": "wall37",
          "position_2d_m": {
             "x": 10.389999999999999,
             "y": 5.500000000000001
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -600,15 +906,23 @@ demo_capture = {
          "angle_r": -7.837140179924976,
          "angularSpeed_rps": 0,
          "half_width_m": 0.3353181012526028,
-         "half_height_m": 0.021111607692933156
+         "half_height_m": 0.021111607692933156,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall80": {
-         "name": "wall80",
+      "wall38": {
+         "name": "wall38",
          "position_2d_m": {
             "x": 4.08,
             "y": 5.19
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -616,15 +930,23 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 0.49848020080045513,
-         "half_height_m": 0.028989180000000014
+         "half_height_m": 0.028989180000000014,
+         "color": "darkgray",
+         "monkeyHunt": false
       },
-      "wall81": {
-         "name": "wall81",
+      "wall39": {
+         "name": "wall39",
          "position_2d_m": {
             "x": 7.44,
             "y": 6.5
          },
          "fence": false,
+         "fenceLeg": null,
+         "sensor": false,
+         "groupIndex": 0,
+         "categoryBits": 1,
+         "maskBits": 65535,
+         "visible": true,
          "velocity_2d_mps": {
             "x": 0,
             "y": 0
@@ -632,15 +954,18 @@ demo_capture = {
          "angle_r": 0,
          "angularSpeed_rps": 0,
          "half_width_m": 1.117784421550393,
-         "half_height_m": 0.021780000000000004
+         "half_height_m": 0.021780000000000004,
+         "color": "darkgray",
+         "monkeyHunt": false
       }
    },
    "puckMapData": {
-      "puck21": {
+      "puck1": {
          "bullet": false,
+         "bulletIndication": false,
          "jello": false,
          "clientName": "local",
-         "name": "puck21",
+         "name": "puck1",
          "position_2d_m": {
             "x": 1,
             "y": 7.54
@@ -650,18 +975,25 @@ demo_capture = {
             "y": 0
          },
          "color": "black",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": true,
          "density": 1.5,
          "linDamp": 1,
+         "angDamp": 0,
          "hitLimit": 20,
-         "createdByClient": null,
-         "tailSwitch": false,
-         "groupIndex": -1021,
+         "createTail": false,
+         "tail": null,
+         "groupIndex": -1001,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": 34.34808658968669,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": 2.932160053788756,
          "angularSpeed_rps": 6.167259930894673,
+         "angleLine": true,
          "borderWidth_px": 3,
          "restitution": 0.5,
          "restitution_fixed": true,
@@ -671,37 +1003,17 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
-         "hitCount": 7,
-         "poorHealthFraction": 0.35,
-         "flash": false,
-         "inComing": true,
-         "flashCount": 0,
-         "springName": null,
-         "pinName": null,
-         "deleted": false
+         "insideCage": null,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92
       },
-      "puck22": {
+      "puck2": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC6",
-         "name": "puck22",
+         "clientName": "NPC1",
+         "name": "puck2",
          "position_2d_m": {
             "x": 0.5234287968672908,
             "y": 6.012993699286517
@@ -711,19 +1023,23 @@ demo_capture = {
             "y": 0.0645963437983902
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -1022,
+         "tail": null,
+         "groupIndex": -1002,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": -3131.69047074618,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": -2.6641877707459827,
          "angularSpeed_rps": 0.32180408290582163,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -734,40 +1050,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": -0.32854365618832654,
-            "y": 0.6149393369822959
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 80,
-         "hitCount": 0,
-         "poorHealthFraction": 0,
-         "whoShotBullet": null,
-         "flash": false,
-         "inComing": false,
-         "flashCount": 0,
-         "navSpringName": "s122",
-         "pinName": "pin250",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin40"
       },
-      "puck24": {
+      "puck3": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC8",
-         "name": "puck24",
+         "clientName": "NPC2",
+         "name": "puck3",
          "position_2d_m": {
             "x": 5.78864629809336,
             "y": 0.6782257045038838
@@ -777,19 +1075,23 @@ demo_capture = {
             "y": 2.2172638632866843
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -1024,
+         "tail": null,
+         "groupIndex": -1003,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": 38003.842036511356,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": 3.1372986892185963,
          "angularSpeed_rps": 12.927757479680837,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -800,40 +1102,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": -4.6291703847468995,
-            "y": 5.454194363968938
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 80,
-         "hitCount": 3,
-         "poorHealthFraction": 0.15,
-         "whoShotBullet": "NPC16",
-         "flash": false,
-         "inComing": false,
-         "flashCount": 0,
-         "navSpringName": "s124",
-         "pinName": "pin216",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin11"
       },
-      "puck677": {
+      "puck4": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC13",
-         "name": "puck677",
+         "clientName": "NPC3",
+         "name": "puck4",
          "position_2d_m": {
             "x": 2.704735890092906,
             "y": 9.116404156241286
@@ -843,19 +1127,23 @@ demo_capture = {
             "y": 0.04739006569573081
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -1677,
+         "tail": null,
+         "groupIndex": -1004,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": 3751.7432596956537,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": 0.6816313094407249,
          "angularSpeed_rps": 0.9313855643403992,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -866,40 +1154,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": -1.779000401993244,
-            "y": -2.0523443186558836
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 80,
-         "hitCount": 2,
-         "poorHealthFraction": 0.1,
-         "whoShotBullet": "NPC16",
-         "flash": false,
-         "inComing": false,
-         "flashCount": 0,
-         "navSpringName": "s777",
-         "pinName": "pin221",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin14"
       },
-      "puck838": {
+      "puck5": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC15",
-         "name": "puck838",
+         "clientName": "NPC4",
+         "name": "puck5",
          "position_2d_m": {
             "x": 9.104613793660583,
             "y": 5.503632045876007
@@ -909,19 +1179,23 @@ demo_capture = {
             "y": 0.025680909883271215
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -1838,
+         "tail": null,
+         "groupIndex": -1005,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": -5336.349108532245,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": -1.924782736776116,
          "angularSpeed_rps": -3.3865793801507458,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -932,40 +1206,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": -2.4980236305346892,
-            "y": -0.03016743573363812
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 180,
-         "hitCount": 3,
-         "poorHealthFraction": 0.15,
-         "whoShotBullet": "NPC17",
-         "flash": false,
-         "inComing": false,
-         "flashCount": 0,
-         "navSpringName": "s938",
-         "pinName": "pin249",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin39"
       },
-      "puck839": {
+      "puck6": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC16",
-         "name": "puck839",
+         "clientName": "NPC5",
+         "name": "puck6",
          "position_2d_m": {
             "x": 10.38170672625644,
             "y": 2.6799322514932524
@@ -975,19 +1231,23 @@ demo_capture = {
             "y": -0.7892783050346731
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -1839,
+         "tail": null,
+         "groupIndex": -1006,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": 38833.341063443935,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": 3.2558650740922133,
          "angularSpeed_rps": 11.0292118668323,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -998,40 +1258,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": 1.0263461899485122,
-            "y": -5.839458011946018
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 80,
-         "hitCount": 5,
-         "poorHealthFraction": 0.25,
-         "whoShotBullet": "NPC15",
-         "flash": false,
-         "inComing": false,
-         "flashCount": 0,
-         "navSpringName": "s939",
-         "pinName": "pin203",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin3"
       },
-      "puck880": {
+      "puck7": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC17",
-         "name": "puck880",
+         "clientName": "NPC6",
+         "name": "puck7",
          "position_2d_m": {
             "x": 5.155673463363396,
             "y": 5.517480811726491
@@ -1041,19 +1283,23 @@ demo_capture = {
             "y": -0.009859855677746087
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -1880,
+         "tail": null,
+         "groupIndex": -1007,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": -5890.968749545997,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": -3.6241167187243164,
          "angularSpeed_rps": 0.6226434152461523,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -1064,40 +1310,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": 5.954612293092836,
-            "y": 0.1801535061880699
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 180,
-         "hitCount": 4,
-         "poorHealthFraction": 0.2,
-         "whoShotBullet": "NPC20",
-         "flash": false,
-         "inComing": true,
-         "flashCount": 0,
-         "navSpringName": "s980",
-         "pinName": "pin243",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin33"
       },
-      "puck1186": {
+      "puck8": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC20",
-         "name": "puck1186",
+         "clientName": "NPC7",
+         "name": "puck8",
          "position_2d_m": {
             "x": 8.58255663858158,
             "y": 4.099314600302786
@@ -1107,19 +1335,23 @@ demo_capture = {
             "y": 2.2880195573526303e-14
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -2186,
+         "tail": null,
+         "groupIndex": -1008,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": -5214.066714660975,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": -5.306095009097881,
          "angularSpeed_rps": -5.2137018127024195,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -1130,40 +1362,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": 19.09954689134736,
-            "y": 0.005483197577710541
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 180,
-         "hitCount": 5,
-         "poorHealthFraction": 0.25,
-         "whoShotBullet": "NPC15",
-         "flash": false,
-         "inComing": false,
-         "flashCount": 0,
-         "navSpringName": "s1286",
-         "pinName": "pin233",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin23"
       },
-      "puck1557": {
+      "puck9": {
          "bullet": false,
-         "atLeastOneHit": false,
+         "bulletIndication": false,
          "jello": false,
-         "clientName": "NPC22",
-         "name": "puck1557",
+         "clientName": "NPC8",
+         "name": "puck9",
          "position_2d_m": {
             "x": 10.67072881991702,
             "y": 8.216965738159777
@@ -1173,19 +1387,23 @@ demo_capture = {
             "y": -0.05153945025403662
          },
          "color": "darkblue",
+         "borderColor": "white",
          "shape": "circle",
+         "imageID": null,
+         "imageScale": 1,
          "colorSource": false,
          "density": 1.5,
          "linDamp": 1,
          "angDamp": 0,
          "hitLimit": 20,
-         "clientNameOfShooter": null,
          "createTail": false,
-         "tailPars": null,
-         "groupIndex": -2557,
+         "tail": null,
+         "groupIndex": -1009,
          "categoryBits": 1,
          "maskBits": 65535,
-         "angle_r": 4003.7484752712853,
+         "bullet_categoryBits": 1,
+         "bullet_maskBits": 65535,
+         "angle_r": 1.3594345978888853,
          "angularSpeed_rps": -0.6288935955741957,
          "borderWidth_px": 3,
          "restitution": 0.5,
@@ -1196,39 +1414,22 @@ demo_capture = {
          "aspectR": 1,
          "half_height_m": null,
          "half_width_m": null,
-         "sprDamp_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "springOnly_force_2d_N": {
-            "x": 1.7541694406638442,
-            "y": 0.7442740947217886
-         },
-         "jet_force_2d_N": {
-            "x": 0,
-            "y": 0
-         },
-         "impulse_2d_Ns": {
-            "x": 0,
-            "y": 0
-         },
+         "insideCage": null,
+         "rayCastLineLength_m": 3.5,
          "rayCast_init_deg": 0,
          "rayRotationRate_dps": 80,
-         "hitCount": 0,
-         "poorHealthFraction": 0,
-         "whoShotBullet": null,
-         "flash": false,
-         "inComing": false,
-         "flashCount": 0,
-         "navSpringName": "s1657",
-         "pinName": "pin212",
-         "deleted": false
+         "disableJet": false,
+         "noRecoil": false,
+         "cannibalize": false,
+         "bullet_restitution": 0.92,
+         "pinName": "pin8"
       }
    },
+   "puckMapData_MultiFix": {},
    "pinMapData": {
-      "pin114": {
+      "pin1": {
          "cursorPin": false,
-         "name": "pin114",
+         "name": "pin1",
          "position_2d_m": {
             "x": 2.31236083984375,
             "y": 8.999861116409303
@@ -1238,19 +1439,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin222",
-         "previousPinName": "pin213",
+         "nextPinName": "pin15",
+         "previousPinName": "pin9",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin201": {
+      "pin2": {
          "cursorPin": false,
-         "name": "pin201",
+         "name": "pin2",
          "position_2d_m": {
             "x": 0.5723608398437501,
             "y": 5.929861116409304
@@ -1260,19 +1463,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin251",
-         "previousPinName": "pin227",
+         "nextPinName": "pin41",
+         "previousPinName": "pin18",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin203": {
+      "pin3": {
          "cursorPin": false,
-         "name": "pin203",
+         "name": "pin3",
          "position_2d_m": {
             "x": 10.510000000000003,
             "y": 1.9500000000000002
@@ -1282,19 +1487,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin216",
-         "previousPinName": "pin216",
+         "nextPinName": "pin11",
+         "previousPinName": "pin11",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin204": {
+      "pin4": {
          "cursorPin": false,
-         "name": "pin204",
+         "name": "pin4",
          "position_2d_m": {
             "x": 3.81,
             "y": 8.28
@@ -1304,19 +1511,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin212",
-         "previousPinName": "pin212",
+         "nextPinName": "pin8",
+         "previousPinName": "pin8",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin205": {
+      "pin5": {
          "cursorPin": false,
-         "name": "pin205",
+         "name": "pin5",
          "position_2d_m": {
             "x": 3.8899999999999997,
             "y": 5.520000000000001
@@ -1326,19 +1535,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin243",
-         "previousPinName": "pin230",
+         "nextPinName": "pin33",
+         "previousPinName": "pin21",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin207": {
+      "pin6": {
          "cursorPin": false,
-         "name": "pin207",
+         "name": "pin6",
          "position_2d_m": {
             "x": 5.84236083984375,
             "y": 6.2198611164093025
@@ -1348,19 +1559,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin228",
-         "previousPinName": "pin215",
+         "nextPinName": "pin19",
+         "previousPinName": "pin10",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin208": {
+      "pin7": {
          "cursorPin": false,
-         "name": "pin208",
+         "name": "pin7",
          "position_2d_m": {
             "x": 7.982360839843751,
             "y": 4.839861116409302
@@ -1370,19 +1583,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin235",
-         "previousPinName": "pin245",
+         "nextPinName": "pin25",
+         "previousPinName": "pin35",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin212": {
+      "pin8": {
          "cursorPin": false,
-         "name": "pin212",
+         "name": "pin8",
          "position_2d_m": {
             "x": 10.89,
             "y": 8.31
@@ -1392,19 +1607,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin204",
-         "previousPinName": "pin204",
+         "nextPinName": "pin4",
+         "previousPinName": "pin4",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin213": {
+      "pin9": {
          "cursorPin": false,
-         "name": "pin213",
+         "name": "pin9",
          "position_2d_m": {
             "x": 2.44,
             "y": 0.37999999999999995
@@ -1414,19 +1631,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin114",
-         "previousPinName": "pin221",
+         "nextPinName": "pin1",
+         "previousPinName": "pin14",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin215": {
+      "pin10": {
          "cursorPin": false,
-         "name": "pin215",
+         "name": "pin10",
          "position_2d_m": {
             "x": 5.85,
             "y": 6.750000000000001
@@ -1436,19 +1655,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin207",
-         "previousPinName": "pin217",
+         "nextPinName": "pin6",
+         "previousPinName": "pin12",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin216": {
+      "pin11": {
          "cursorPin": false,
-         "name": "pin216",
+         "name": "pin11",
          "position_2d_m": {
             "x": 5.209999999999997,
             "y": 1.360000000000001
@@ -1458,19 +1679,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin203",
-         "previousPinName": "pin203",
+         "nextPinName": "pin3",
+         "previousPinName": "pin3",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin217": {
+      "pin12": {
          "cursorPin": false,
-         "name": "pin217",
+         "name": "pin12",
          "position_2d_m": {
             "x": 10.730000000000002,
             "y": 6.830000000000001
@@ -1480,19 +1703,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin215",
-         "previousPinName": "pin220",
+         "nextPinName": "pin10",
+         "previousPinName": "pin13",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin220": {
+      "pin13": {
          "cursorPin": false,
-         "name": "pin220",
+         "name": "pin13",
          "position_2d_m": {
             "x": 8.99236083984375,
             "y": 6.789861116409301
@@ -1502,19 +1727,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin217",
-         "previousPinName": "pin249",
+         "nextPinName": "pin12",
+         "previousPinName": "pin39",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin221": {
+      "pin14": {
          "cursorPin": false,
-         "name": "pin221",
+         "name": "pin14",
          "position_2d_m": {
             "x": 2.4823608398437504,
             "y": 8.8598611164093
@@ -1524,19 +1751,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin213",
-         "previousPinName": "pin222",
+         "nextPinName": "pin9",
+         "previousPinName": "pin15",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin222": {
+      "pin15": {
          "cursorPin": false,
-         "name": "pin222",
+         "name": "pin15",
          "position_2d_m": {
             "x": 12.15236083984375,
             "y": 9.069861116409301
@@ -1546,19 +1775,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin221",
-         "previousPinName": "pin114",
+         "nextPinName": "pin14",
+         "previousPinName": "pin1",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin223": {
+      "pin16": {
          "cursorPin": false,
-         "name": "pin223",
+         "name": "pin16",
          "position_2d_m": {
             "x": 1.24236083984375,
             "y": 6.109861116409302
@@ -1568,19 +1799,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin250",
-         "previousPinName": "pin224",
+         "nextPinName": "pin40",
+         "previousPinName": "pin17",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin224": {
+      "pin17": {
          "cursorPin": false,
-         "name": "pin224",
+         "name": "pin17",
          "position_2d_m": {
             "x": 1.3223608398437499,
             "y": 1.7698611164093014
@@ -1590,19 +1823,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin223",
-         "previousPinName": "pin251",
+         "nextPinName": "pin16",
+         "previousPinName": "pin41",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin227": {
+      "pin18": {
          "cursorPin": false,
-         "name": "pin227",
+         "name": "pin18",
          "position_2d_m": {
             "x": 0.4899999999999999,
             "y": 0.47
@@ -1612,19 +1847,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin201",
-         "previousPinName": "pin250",
+         "nextPinName": "pin2",
+         "previousPinName": "pin40",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin228": {
+      "pin19": {
          "cursorPin": false,
-         "name": "pin228",
+         "name": "pin19",
          "position_2d_m": {
             "x": 4.812360839843749,
             "y": 6.2298611164093005
@@ -1634,19 +1871,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin229",
-         "previousPinName": "pin207",
+         "nextPinName": "pin20",
+         "previousPinName": "pin6",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin229": {
+      "pin20": {
          "cursorPin": false,
-         "name": "pin229",
+         "name": "pin20",
          "position_2d_m": {
             "x": 4.802360839843749,
             "y": 6.749861116409301
@@ -1656,19 +1895,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin230",
-         "previousPinName": "pin228",
+         "nextPinName": "pin21",
+         "previousPinName": "pin19",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin230": {
+      "pin21": {
          "cursorPin": false,
-         "name": "pin230",
+         "name": "pin21",
          "position_2d_m": {
             "x": 3.8823608398437495,
             "y": 6.759861116409302
@@ -1678,19 +1919,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin205",
-         "previousPinName": "pin229",
+         "nextPinName": "pin5",
+         "previousPinName": "pin20",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin232": {
+      "pin22": {
          "cursorPin": false,
-         "name": "pin232",
+         "name": "pin22",
          "position_2d_m": {
             "x": 10.98,
             "y": 6.12
@@ -1700,19 +1943,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin247",
-         "previousPinName": "pin233",
+         "nextPinName": "pin37",
+         "previousPinName": "pin23",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin233": {
+      "pin23": {
          "cursorPin": false,
-         "name": "pin233",
+         "name": "pin23",
          "position_2d_m": {
             "x": 10.97,
             "y": 4.1
@@ -1722,19 +1967,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin232",
-         "previousPinName": "pin236",
+         "nextPinName": "pin22",
+         "previousPinName": "pin26",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin234": {
+      "pin24": {
          "cursorPin": false,
-         "name": "pin234",
+         "name": "pin24",
          "position_2d_m": {
             "x": 6.892360839843751,
             "y": 5.989861116409303
@@ -1744,19 +1991,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin248",
-         "previousPinName": "pin235",
+         "nextPinName": "pin38",
+         "previousPinName": "pin25",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin235": {
+      "pin25": {
          "cursorPin": false,
-         "name": "pin235",
+         "name": "pin25",
          "position_2d_m": {
             "x": 7.952360839843751,
             "y": 5.959861116409303
@@ -1766,19 +2015,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin234",
-         "previousPinName": "pin208",
+         "nextPinName": "pin24",
+         "previousPinName": "pin7",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin236": {
+      "pin26": {
          "cursorPin": false,
-         "name": "pin236",
+         "name": "pin26",
          "position_2d_m": {
             "x": 4.02,
             "y": 4.09
@@ -1788,19 +2039,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin233",
-         "previousPinName": "pin237",
+         "nextPinName": "pin23",
+         "previousPinName": "pin27",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin237": {
+      "pin27": {
          "cursorPin": false,
-         "name": "pin237",
+         "name": "pin27",
          "position_2d_m": {
             "x": 3.999999999999999,
             "y": 4.81
@@ -1810,19 +2063,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin236",
-         "previousPinName": "pin238",
+         "nextPinName": "pin26",
+         "previousPinName": "pin28",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin238": {
+      "pin28": {
          "cursorPin": false,
-         "name": "pin238",
+         "name": "pin28",
          "position_2d_m": {
             "x": 4.94,
             "y": 4.82
@@ -1832,19 +2087,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin237",
-         "previousPinName": "pin240",
+         "nextPinName": "pin27",
+         "previousPinName": "pin30",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin239": {
+      "pin29": {
          "cursorPin": false,
-         "name": "pin239",
+         "name": "pin29",
          "position_2d_m": {
             "x": 7,
             "y": 4.83
@@ -1854,19 +2111,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin242",
-         "previousPinName": "pin244",
+         "nextPinName": "pin32",
+         "previousPinName": "pin34",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin240": {
+      "pin30": {
          "cursorPin": false,
-         "name": "pin240",
+         "name": "pin30",
          "position_2d_m": {
             "x": 4.930000000000001,
             "y": 5.57
@@ -1876,19 +2135,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin238",
-         "previousPinName": "pin241",
+         "nextPinName": "pin28",
+         "previousPinName": "pin31",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin241": {
+      "pin31": {
          "cursorPin": false,
-         "name": "pin241",
+         "name": "pin31",
          "position_2d_m": {
             "x": 5.9399999999999995,
             "y": 5.58
@@ -1898,19 +2159,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin240",
-         "previousPinName": "pin242",
+         "nextPinName": "pin30",
+         "previousPinName": "pin32",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin242": {
+      "pin32": {
          "cursorPin": false,
-         "name": "pin242",
+         "name": "pin32",
          "position_2d_m": {
             "x": 5.959999999999998,
             "y": 4.779999999999999
@@ -1920,19 +2183,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin241",
-         "previousPinName": "pin239",
+         "nextPinName": "pin31",
+         "previousPinName": "pin29",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin243": {
+      "pin33": {
          "cursorPin": false,
-         "name": "pin243",
+         "name": "pin33",
          "position_2d_m": {
             "x": 5.9,
             "y": 5.54
@@ -1942,19 +2207,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin244",
-         "previousPinName": "pin205",
+         "nextPinName": "pin34",
+         "previousPinName": "pin5",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin244": {
+      "pin34": {
          "cursorPin": false,
-         "name": "pin244",
+         "name": "pin34",
          "position_2d_m": {
             "x": 5.92,
             "y": 4.86
@@ -1964,19 +2231,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin239",
-         "previousPinName": "pin243",
+         "nextPinName": "pin29",
+         "previousPinName": "pin33",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin245": {
+      "pin35": {
          "cursorPin": false,
-         "name": "pin245",
+         "name": "pin35",
          "position_2d_m": {
             "x": 11.069999999999999,
             "y": 4.880000000000002
@@ -1986,19 +2255,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin208",
-         "previousPinName": "pin246",
+         "nextPinName": "pin7",
+         "previousPinName": "pin36",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin246": {
+      "pin36": {
          "cursorPin": false,
-         "name": "pin246",
+         "name": "pin36",
          "position_2d_m": {
             "x": 11.04,
             "y": 6.07
@@ -2008,19 +2279,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin245",
-         "previousPinName": "pin247",
+         "nextPinName": "pin35",
+         "previousPinName": "pin37",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin247": {
+      "pin37": {
          "cursorPin": false,
-         "name": "pin247",
+         "name": "pin37",
          "position_2d_m": {
             "x": 9.839999999999998,
             "y": 6.1800000000000015
@@ -2030,19 +2303,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin246",
-         "previousPinName": "pin232",
+         "nextPinName": "pin36",
+         "previousPinName": "pin22",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin248": {
+      "pin38": {
          "cursorPin": false,
-         "name": "pin248",
+         "name": "pin38",
          "position_2d_m": {
             "x": 10.212360839843749,
             "y": 5.459861116409302
@@ -2052,19 +2327,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin249",
-         "previousPinName": "pin234",
+         "nextPinName": "pin39",
+         "previousPinName": "pin24",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin249": {
+      "pin39": {
          "cursorPin": false,
-         "name": "pin249",
+         "name": "pin39",
          "position_2d_m": {
             "x": 8.792360839843747,
             "y": 5.499861116409302
@@ -2074,19 +2351,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin220",
-         "previousPinName": "pin248",
+         "nextPinName": "pin13",
+         "previousPinName": "pin38",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin250": {
+      "pin40": {
          "cursorPin": false,
-         "name": "pin250",
+         "name": "pin40",
          "position_2d_m": {
             "x": 0.48236083984375,
             "y": 6.089861116409304
@@ -2096,19 +2375,21 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin227",
-         "previousPinName": "pin223",
+         "nextPinName": "pin18",
+         "previousPinName": "pin16",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       },
-      "pin251": {
+      "pin41": {
          "cursorPin": false,
-         "name": "pin251",
+         "name": "pin41",
          "position_2d_m": {
             "x": 1.24236083984375,
             "y": 5.949861116409304
@@ -2118,191 +2399,119 @@ demo_capture = {
             "y": 0
          },
          "radius_px": 3,
+         "groupIndex": 0,
          "categoryBits": 0,
          "maskBits": 0,
          "deleted": false,
          "NPC": true,
-         "nextPinName": "pin224",
-         "previousPinName": "pin201",
+         "nextPinName": "pin17",
+         "previousPinName": "pin2",
          "visible": false,
          "color": "blue",
-         "borderColor": "gray"
+         "borderColor": "gray",
+         "navLineColor": "white"
       }
    },
-   "springMapData": {
-      "s122": {
-         "name": "s122",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck22",
-         "spo1_ap_l_2d_m": {
+   "springMapData": {},
+   "jointMapData": {},
+   "startingPosAndVels": [
+      {
+         "position_2d_m": {
+            "x": 1.3,
+            "y": 2
+         },
+         "velocity_2d_mps": {
             "x": 0,
             "y": 0
-         },
-         "p2_name": "pin201",
-         "softConstraints": false,
-         "collideConnected": true
+         }
       },
-      "s124": {
-         "name": "s124",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck24",
-         "spo1_ap_l_2d_m": {
+      {
+         "position_2d_m": {
+            "x": 2,
+            "y": 2
+         },
+         "velocity_2d_mps": {
             "x": 0,
             "y": 0
-         },
-         "p2_name": "pin216",
-         "softConstraints": false,
-         "collideConnected": true
+         }
       },
-      "s777": {
-         "name": "s777",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck677",
-         "spo1_ap_l_2d_m": {
+      {
+         "position_2d_m": {
+            "x": 3,
+            "y": 2
+         },
+         "velocity_2d_mps": {
             "x": 0,
             "y": 0
-         },
-         "p2_name": "pin114",
-         "softConstraints": false,
-         "collideConnected": true
+         }
       },
-      "s938": {
-         "name": "s938",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck838",
-         "spo1_ap_l_2d_m": {
+      {
+         "position_2d_m": {
+            "x": 4,
+            "y": 2
+         },
+         "velocity_2d_mps": {
             "x": 0,
             "y": 0
-         },
-         "p2_name": "pin208",
-         "softConstraints": false,
-         "collideConnected": true
-      },
-      "s939": {
-         "name": "s939",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck839",
-         "spo1_ap_l_2d_m": {
-            "x": 0,
-            "y": 0
-         },
-         "p2_name": "pin203",
-         "softConstraints": false,
-         "collideConnected": true
-      },
-      "s980": {
-         "name": "s980",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck880",
-         "spo1_ap_l_2d_m": {
-            "x": 0,
-            "y": 0
-         },
-         "p2_name": "pin228",
-         "softConstraints": false,
-         "collideConnected": true
-      },
-      "s1286": {
-         "name": "s1286",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck1186",
-         "spo1_ap_l_2d_m": {
-            "x": 0,
-            "y": 0
-         },
-         "p2_name": "pin240",
-         "softConstraints": false,
-         "collideConnected": true
-      },
-      "s1657": {
-         "name": "s1657",
-         "color": "brown",
-         "visible": true,
-         "length_m": 0,
-         "strength_Npm": 8,
-         "unstretched_width_m": 0.1,
-         "drag_c": 0,
-         "damper_Ns2pm2": 5,
-         "navigationForNPC": true,
-         "forCursor": false,
-         "p1_name": "puck1557",
-         "spo1_ap_l_2d_m": {
-            "x": 0,
-            "y": 0
-         },
-         "p2_name": "pin212",
-         "softConstraints": false,
-         "collideConnected": true
+         }
       }
-   },
-   "startingPosAndVels": null,
+   ],
    "clients": {
       "local": {
          "color": "tomato",
          "name": "local",
+         "ctrlShiftLock": null,
+         "poolShotLocked": null,
+         "poolShotLockedSpeed_mps": null,
+         "bulletAgeLimit_ms": null
+      },
+      "NPC1": {
+         "color": "purple",
+         "name": "NPC1",
+         "NPC_pin_timer_s": 2.3599999999999937,
+         "NPC_pin_timer_limit_s": 3,
+         "bulletAgeLimit_ms": null
+      },
+      "NPC2": {
+         "color": "purple",
+         "name": "NPC2",
+         "NPC_pin_timer_s": 2.1199999999999988,
+         "NPC_pin_timer_limit_s": 5,
+         "bulletAgeLimit_ms": null
+      },
+      "NPC3": {
+         "color": "purple",
+         "name": "NPC3",
+         "NPC_pin_timer_s": 2.1199999999999988,
+         "NPC_pin_timer_limit_s": 5,
+         "bulletAgeLimit_ms": null
+      },
+      "NPC4": {
+         "color": "purple",
+         "name": "NPC4",
+         "NPC_pin_timer_s": 0.7800000000000005,
+         "NPC_pin_timer_limit_s": 1,
+         "bulletAgeLimit_ms": null
+      },
+      "NPC5": {
+         "color": "purple",
+         "name": "NPC5",
+         "NPC_pin_timer_s": 2.1199999999999988,
+         "NPC_pin_timer_limit_s": 5,
          "bulletAgeLimit_ms": null
       },
       "NPC6": {
          "color": "purple",
          "name": "NPC6",
-         "NPC_pin_timer_s": 2.3599999999999937,
-         "NPC_pin_timer_limit_s": 3,
+         "NPC_pin_timer_s": 0.7800000000000005,
+         "NPC_pin_timer_limit_s": 1,
+         "bulletAgeLimit_ms": null
+      },
+      "NPC7": {
+         "color": "purple",
+         "name": "NPC7",
+         "NPC_pin_timer_s": 0.7800000000000005,
+         "NPC_pin_timer_limit_s": 1,
          "bulletAgeLimit_ms": null
       },
       "NPC8": {
@@ -2311,49 +2520,6 @@ demo_capture = {
          "NPC_pin_timer_s": 2.1199999999999988,
          "NPC_pin_timer_limit_s": 5,
          "bulletAgeLimit_ms": null
-      },
-      "NPC13": {
-         "color": "purple",
-         "name": "NPC13",
-         "NPC_pin_timer_s": 2.1199999999999988,
-         "NPC_pin_timer_limit_s": 5,
-         "bulletAgeLimit_ms": null
-      },
-      "NPC15": {
-         "color": "purple",
-         "name": "NPC15",
-         "NPC_pin_timer_s": 0.7800000000000005,
-         "NPC_pin_timer_limit_s": 1,
-         "bulletAgeLimit_ms": null
-      },
-      "NPC16": {
-         "color": "purple",
-         "name": "NPC16",
-         "NPC_pin_timer_s": 2.1199999999999988,
-         "NPC_pin_timer_limit_s": 5,
-         "bulletAgeLimit_ms": null
-      },
-      "NPC17": {
-         "color": "purple",
-         "name": "NPC17",
-         "NPC_pin_timer_s": 0.7800000000000005,
-         "NPC_pin_timer_limit_s": 1,
-         "bulletAgeLimit_ms": null
-      },
-      "NPC20": {
-         "color": "purple",
-         "name": "NPC20",
-         "NPC_pin_timer_s": 0.7800000000000005,
-         "NPC_pin_timer_limit_s": 1,
-         "bulletAgeLimit_ms": null
-      },
-      "NPC22": {
-         "color": "purple",
-         "name": "NPC22",
-         "NPC_pin_timer_s": 2.1199999999999988,
-         "NPC_pin_timer_limit_s": 5,
-         "bulletAgeLimit_ms": null
       }
-   },
-   "piCalcs": {}
+   }
 }

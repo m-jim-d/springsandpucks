@@ -6,7 +6,3 @@ https://triquence.org/client
 https://triquence.org/videos
 https://triquence.org/mouseandkeys
 https://triquence.org/leaderboard-help
-https://triquence.org/images/donkey.png
-https://triquence.org/images/elephant.png
-https://triquence.org/images/miller.png
-https://triquence.org/images/trump2.png

@@ -41,7 +41,12 @@ window.cR = (function() {
    // Names starting with m_ indicate module-scope globals.
    var m_fileHandle = 'documents';
    var m_cloudCapture = {};
-   
+
+   // Captures whose demo or game code refers to table objects by their original names (e.g. puck0 is the
+   // cue ball in Ghost Ball Pool). Sorting renames those objects, so sortPucks warns before sorting these.
+   var m_nameDependentDemos = {'1.c':'the count-to-pi demo 1c', '1.d':'the count-to-pi demo 1d', '1.e':'the count-to-pi demo 1e',
+                               '3.d':'Ghost Ball Pool', '4.e.monkeyhunt':'Monkey Hunt', '5.e.basketball':'Bipartisan Hoops'};
+
    // module globals for objects brought in by initializeModule
    var x_canvas, x_ctx;
    
@@ -235,6 +240,7 @@ window.cR = (function() {
       var generalPuckKeys = ['age_ms','ageLimit_ms','radius_px','mass_kg','inertia_kgm2','half_height_px','half_width_px','tempInhibitExtForce','spotted',
                              'lowBallFinderCircle_timerLimit_s','lowBallFinderCircle_timer_s','firstClientDirectMove','nameTip_timerLimit_s','nameTip_timer_s',
                              'sprDamp_force_2d_N','springOnly_force_2d_N','jet_force_2d_N','impulse_2d_Ns','navSpringOnly_force_2d_N','drawDuringPE',
+                             'navSpringName', // set at restore, by attachNavSpring
                              
                              'poorHealthFraction','whoShotBullet','flash','inComing','flashCount','atLeastOneHit','stayOn',
                              'hitCount','deleted','clientNameOfShooter',
@@ -340,7 +346,14 @@ window.cR = (function() {
                         'selected','softConstraints_setInPars'];
       for (var spring_key in tableState_copy.springMapData) {
          var spring = tableState_copy.springMapData[ spring_key];
-         
+
+         // Drop navigation springs (drones) and cursor springs. Restore skips these: a drone's navigation spring
+         // is rebuilt from its pinName (attachNavSpring), and a cursor spring exists only during a drag.
+         if (spring.navigationForNPC || spring.forCursor) {
+            delete tableState_copy.springMapData[ spring_key];
+            continue;
+         }
+
          // Don't capture the local ap (attach point) for pins.
          if (spring.p1_name.slice(0,3) == "pin") delete spring['spo1_ap_l_2d_m'];
          if (spring.p2_name.slice(0,3) == "pin") delete spring['spo2_ap_l_2d_m'];
@@ -531,12 +544,34 @@ window.cR = (function() {
       }
       return area_sm;
    }
-   
+
+   // The numeric index at the end of a table-object name: "wall12" gives 12. Names without one sort last.
+   function trailingIndex( name) {
+      let digits = String( name).match(/\d+$/);
+      return (digits) ? parseInt( digits[0]) : Number.MAX_SAFE_INTEGER;
+   }
+
+   // Rename the objects in a capture map (e.g. wallMapData or pinMapData) to prefix1, prefix2, ...,
+   // keeping the order of their old-name indexes. Returns the new map and a lookup from old to new names.
+   function renumberMap( mapData, prefix) {
+      let newMap = {}, oldToNew = {};
+      let sortedItems = Object.entries( mapData).sort((a, b) => trailingIndex( a[0]) - trailingIndex( b[0]));
+      sortedItems.forEach(([oldName, item], index) => {
+         let newName = prefix + (index + 1);
+         oldToNew[ oldName] = newName;
+         item.name = newName;
+         newMap[ newName] = item;
+      });
+      return {'newMap':newMap, 'oldToNew':oldToNew};
+   }
+
    function sortPucks() {
+      // Sort the pucks in the capture, then rename (renumber) the pucks, walls, pins, NPC clients, springs and joints,
+      // and update the names that these objects use to refer to each other.
       let state_capture = null, jsonModifier = null;
-      
+
       // Parse the JSON in the chat field.
-      let sortPuckHelp = 'When using "sort pucks", there must be a capture in the capture textarea and there must be control parameters (in JSON format) in the chat input.<br><br>' + 
+      let sortPuckHelp = 'When using "sort pucks", there must be a capture in the capture textarea and there must be control parameters (in JSON format) in the chat input.<br><br>' +
             'Here are examples of control parameters:' +
             '<ul>' +
             '<li>{}' +
@@ -544,17 +579,30 @@ window.cR = (function() {
             '<li>{"sort":"position"}' +
             '<li>{"offCanvas":"delete"}' +
             '<li>{"sort":"area", "offCanvas":"delete"}' +
+            '<li>{"force":true} (sort a game capture whose code uses the original names)' +
             '</ul>' +
             'You may need to use the "m" key to toggle the left panel and reveal the chat input field.' +
             '';
-      
+
       // Pull in the capture
       state_capture = loadJSON( gW.dC.json, {"captureMissing":sortPuckHelp});
       if ( ! state_capture) return;
-      
+
       jsonModifier = loadJSON( gW.dC.inputField, {"chatInputError":sortPuckHelp, "chatInputMissing":sortPuckHelp});
       if ( ! jsonModifier) return;
-      
+
+      // Stop (with a warning) if game or demo code depends on the original names in this capture.
+      let demoVersion = String( state_capture.demoVersion || '');
+      let nameDependentBase = Object.keys( m_nameDependentDemos).find( base => demoVersion.startsWith( base));
+      if (nameDependentBase && ( ! jsonModifier.force)) {
+         let message = 'This capture (' + demoVersion + ') is from ' + m_nameDependentDemos[ nameDependentBase] + '. ' +
+               'Its code refers to pucks or walls by their original names, so sorting (renaming) would break it.<br><br>' +
+               'Nothing was changed. To sort it anyway, add "force" to the chat parameters, ' +
+               'for example {"force":true} or {"sort":"area", "force":true}.';
+         pS.viewGeneralDialog({"title":"name-dependent capture", "message":message, "label_close":"close"});
+         return;
+      }
+
       let sortedPucks; // array
       if (jsonModifier.sort == "position") {
          // sort on x position (left/right)
@@ -574,7 +622,7 @@ window.cR = (function() {
          // Sort on the old-name index.
          console.log("old-name sort");
          // Add column with numeric index based on the old name.
-         let arrayWithNameIndex = Object.entries( state_capture.puckMapData).map( ([name, item]) => [name, item, parseInt( item['name'].slice(4))] );
+         let arrayWithNameIndex = Object.entries( state_capture.puckMapData).map( ([name, item]) => [name, item, trailingIndex( item['name'])] );
          // Sort by that index
          let sortedArraybyIndex = arrayWithNameIndex.sort((a, b) => a[2] - b[2]);
          // Remove the index column now that the sort is done.
@@ -618,34 +666,85 @@ window.cR = (function() {
       
       // Reference the new puck map.
       state_capture.puckMapData = newPuckMapData;
-      
-      
+
+
+      // Rename the walls and the pins (keeping the order of their old-name indexes).
+      let mapFromOldWallNames = {}, mapFromOldPinNames = {};
+      if (state_capture.wallMapData) {
+         let result = renumberMap( state_capture.wallMapData, "wall");
+         state_capture.wallMapData = result.newMap;
+         mapFromOldWallNames = result.oldToNew;
+      }
+      if (state_capture.pinMapData) {
+         let result = renumberMap( state_capture.pinMapData, "pin");
+         state_capture.pinMapData = result.newMap;
+         mapFromOldPinNames = result.oldToNew;
+      }
+
+      // Pins that guide the drones (NPC pucks) refer to each other, and each drone refers to its current pin.
+      let newPinName = oldName => (oldName && mapFromOldPinNames[ oldName]) ? mapFromOldPinNames[ oldName] : oldName;
+      for (let pinName in state_capture.pinMapData) {
+         let pin = state_capture.pinMapData[ pinName];
+         if (pin.nextPinName) pin.nextPinName = newPinName( pin.nextPinName);
+         if (pin.previousPinName) pin.previousPinName = newPinName( pin.previousPinName);
+      }
+      for (let puckName in state_capture.puckMapData) {
+         let puck = state_capture.puckMapData[ puckName];
+         if (puck.pinName) puck.pinName = newPinName( puck.pinName);
+      }
+
+      // Rename the NPC (drone) clients, NPC1, NPC2, ..., keeping the order of their old-name indexes, and update
+      // the drone pucks that refer to them. Restore relies on this ascending order: the Client constructor
+      // keeps a captured NPC name only if it is higher than the last NPC index used.
+      if (state_capture.clients) {
+         let otherClients = {}, npcClients = {};
+         for (let clientName in state_capture.clients) {
+            if (clientName.slice(0,3) == 'NPC') {
+               npcClients[ clientName] = state_capture.clients[ clientName];
+            } else {
+               otherClients[ clientName] = state_capture.clients[ clientName];
+            }
+         }
+         let result = renumberMap( npcClients, "NPC");
+         state_capture.clients = Object.assign( otherClients, result.newMap);
+
+         for (let puckName in state_capture.puckMapData) {
+            let puck = state_capture.puckMapData[ puckName];
+            if (puck.clientName && result.oldToNew[ puck.clientName]) puck.clientName = result.oldToNew[ puck.clientName];
+         }
+      }
+
+      // One lookup, old names to new names, for all the objects that springs and joints attach to.
+      // (The name prefixes, puck, wall and pin, keep these distinct.)
+      let mapFromOldNames = Object.assign({}, mapFromOldPuckNames, mapFromOldWallNames, mapFromOldPinNames);
+
+
       let sortedSprings; // array
       sortedSprings = Object.entries( state_capture.springMapData).sort((a, b) => a[1].length_m - b[1].length_m);
-      
-      // Remove springs that are attached to deleted pucks.
+
+      // Remove springs that are attached to deleted (or missing) objects.
       let filteredSprings = sortedSprings.filter( function( item) {
          //console.log(item[1].p1_name + ", " + item[1].p2_name);
-         
-         let p1_ok = ((mapFromOldPuckNames[ item[1].p1_name] in newPuckMapData) || item[1].p1_name.includes("pin"));
-         let p2_ok = ((mapFromOldPuckNames[ item[1].p2_name] in newPuckMapData) || item[1].p2_name.includes("pin"));
+
+         let p1_ok = (item[1].p1_name in mapFromOldNames);
+         let p2_ok = (item[1].p2_name in mapFromOldNames);
          let goodSpring = (p1_ok && p2_ok) ? true : false;
          return goodSpring;
       });
-      
-      // Rename the springs and the attached pucks.
+
+      // Rename the springs and the attached objects.
       let newSpringMapData = {};
       filteredSprings.forEach((item, index) => {
          // Name according to the sort order.
          let newName = "s" + (index + 1);
-         
+
          // Update the name attribute.
          item[1].name = newName;
-         
-         // Update the names of the pucks to which the spring is attached (skip if it's a pin).
-         if ( ! item[1].p1_name.includes("pin")) item[1].p1_name = mapFromOldPuckNames[ item[1].p1_name];
-         if ( ! item[1].p2_name.includes("pin")) item[1].p2_name = mapFromOldPuckNames[ item[1].p2_name];
-         
+
+         // Update the names of the objects (pucks, pins, walls) to which the spring is attached.
+         item[1].p1_name = mapFromOldNames[ item[1].p1_name];
+         item[1].p2_name = mapFromOldNames[ item[1].p2_name];
+
          // Make a new spring map from the array.
          newSpringMapData[ newName] = item[1];
       });
@@ -660,28 +759,28 @@ window.cR = (function() {
          // Sort on the name of the first attachment.
          sortedJoints = Object.entries( state_capture.jointMapData).sort((a, b) => a[1].jto1_name - b[1].jto1_name);
          
-         // Remove joints that are attached to deleted pucks.
+         // Remove joints that are attached to deleted (or missing) objects.
          let filteredJoints = sortedJoints.filter( function( item) {
             //console.log(item[1].jto1_name + ", " + item[1].jto2_name);
-            
-            let p1_ok = ((mapFromOldPuckNames[ item[1].jto1_name] in newPuckMapData) || uT.oneOfTheseV2(["pin","wall"], item[1].jto1_name));
-            let p2_ok = ((mapFromOldPuckNames[ item[1].jto2_name] in newPuckMapData) || uT.oneOfTheseV2(["pin","wall"], item[1].jto2_name));
+
+            let p1_ok = (item[1].jto1_name in mapFromOldNames);
+            let p2_ok = (item[1].jto2_name in mapFromOldNames);
             let goodJoint = (p1_ok && p2_ok) ? true : false;
             return goodJoint;
          });
-         
-         // Rename the joints and the attached pucks.
+
+         // Rename the joints and the attached objects.
          let newJointMapData = {};
          filteredJoints.forEach((item, index) => {
             // Name according to the sort order.
             let newName = "j" + (index + 1);
-            
+
             // Update the name attribute.
             item[1].name = newName;
-            
-            // Update the names of the pucks to which the joint is attached (skip if it's a pin or wall).
-            if ( ! uT.oneOfTheseV2(["pin","wall"], item[1].jto1_name)) item[1].jto1_name = mapFromOldPuckNames[ item[1].jto1_name];
-            if ( ! uT.oneOfTheseV2(["pin","wall"], item[1].jto2_name)) item[1].jto2_name = mapFromOldPuckNames[ item[1].jto2_name];
+
+            // Update the names of the objects (pucks, pins, walls) to which the joint is attached.
+            item[1].jto1_name = mapFromOldNames[ item[1].jto1_name];
+            item[1].jto2_name = mapFromOldNames[ item[1].jto2_name];
             
             // Make a new joint map from the array.
             newJointMapData[ newName] = item[1];

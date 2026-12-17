@@ -689,8 +689,8 @@ to rejoin the room under a new nickname (chat input).">Create</button>
                         the "m" key if chat is hidden),
                         select a few pucks, click this option (or shift-m shortcut). The modified capture will
                         automatically run.</li>
-                     <li>The "sort capture" procedure sorts the pucks in the capture and renames pucks, springs, and
-                        joints with an increasing index.
+                     <li>The "sort capture" procedure sorts the pucks in the capture and renames pucks, walls, pins,
+                        drone (NPC) clients, springs, and joints with an increasing index.
                         This provides a nomenclature cleanup, indexes starting at #1 and consecutive.
                         Here are examples of parameters for the chat-field:
                         <ul>
@@ -707,6 +707,9 @@ to rejoin the room under a new nickname (chat input).">Create</button>
                               Delete off-canvas pucks.
                            <li><strong>{"sort":"area", "offCanvas":"delete"}</strong>
                               This does both.
+                           <li><strong>{"force":true}</strong>
+                              Sort a game capture (e.g. pool, basketball) whose code uses the original names.
+                              Without this, sorting such a capture stops with a warning.
                         </ul>
                   </ul>
                </details>
@@ -2763,7 +2766,7 @@ solo players.'>Friendly fire</label><br>
                   <option value="modify-capture"
                      title="modify the capture for the selected table objects using the JSON in the chat field (shortcut: shift-m)">
                      modify capture</option>
-                  <option value="sort-pucks" title="sort pucks by size and rename them">sort capture</option>
+                  <option value="sort-pucks" title="sort pucks; rename pucks, walls, pins, drone (NPC) clients, springs and joints">sort capture</option>
                </select>
             </div>
 
